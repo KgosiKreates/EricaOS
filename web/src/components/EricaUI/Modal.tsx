@@ -2,7 +2,6 @@ import '../../styles/modal.css'
 import '../../styles/Form.css'
 import { IoMdClose } from "react-icons/io";
 import sidebarLogo from "../../assets/sidebar-logo.png";
-import { useState } from 'react';
 import type { ReactNode } from 'react';
 
 interface ModalTab {
@@ -27,7 +26,7 @@ interface ModalProps {
     onChoiceChange?: (choice: string) => void;
 }
 
-function Modal({body, footer, onClose, modalId, tabs, activeTab, onTabChange, choices, activeChoice, onChoiceChange}: ModalProps) {
+function Modal({body, footer, onClose, modalId, tabs, activeTab, onTabChange, choices, onChoiceChange}: ModalProps) {
 
     return (
         <>

@@ -1,5 +1,5 @@
 import '../styles/Nav.css';
-import { useState, useEffect, useRef } from "react";
+import { useRef } from "react";
 import logo from '../assets/sidebar-logo.png';
 import { RiMenu3Fill } from "react-icons/ri";
 
@@ -11,8 +11,6 @@ function Nav () {
     const mobileNav = useRef<HTMLDivElement | null>(null)
 
     const toggleMobileMenu = () => {
-        const subMenu = document.querySelector('.nav-list.mobile')
-        
         
         navRef.current?.classList.toggle('active');
 

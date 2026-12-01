@@ -1,5 +1,5 @@
 import api from "../api/api";
-import { useState, type ReactHTMLElement } from "react";
+import { useState } from "react";
 import { useEffect, useRef } from "react"
 import { useOutletContext } from "react-router-dom";
 
@@ -34,7 +34,6 @@ export default function Lexicon () {
     const mainRef = useRef<HTMLElement>(null)
     const stateRef = useRef<HTMLElement>(null)
     type SearchStatus = 'idle' | 'found' | 'not-found' | 'error'
-    const [selectedWords, setSelectedWords] = useState<Number[]>([])
     const [selectedWord, setSelectedWord] = useState<string | null | undefined>(null) 
     const [searchResults, setSearchResults] = useState<SearchResult[]>([])
     const [searchStatus, setSearchStatus] = useState<SearchStatus>('idle')
@@ -110,7 +109,7 @@ export default function Lexicon () {
 
                 const { id, ...savedWord } = wordData;
 
-                const save = await api.post<SearchResult[]>('/lexical/save/', savedWord);
+                await api.post<SearchResult[]>('/lexical/save/', savedWord);
                 
                 setSearchResults((prev) =>
                     prev.map((word) =>
