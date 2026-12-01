@@ -99,6 +99,13 @@ function Login() {
                     >
                         <FcGoogle /> Sign in with google
                     </button>
+                    <button
+                        type='button'
+                        className="erica-site-btn no-show"
+                        onClick={() => showSignUpModal}
+                    >
+                        
+                    </button>
                 </div>
                 <p className="separator site-p">
                     or

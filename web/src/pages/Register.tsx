@@ -106,7 +106,7 @@ export default function Register() {
                 const err = error.response?.data;
                 
                 if (err?.email) setEmailError(err.email[0]);
-                if (err?.phone) setPhoneError(err.phone[0]);
+                if (err?.phone) setPhoneError(err.phone[0]); console.log(phoneError);
     
                 setFieldErrors(prev => ({
                     ...prev,
@@ -219,6 +219,7 @@ export default function Register() {
 
                 <button
                     type="submit"
+                    onClick={() => setCheckingPhone(prev => !prev)}
                     disabled={submitting || checkingEmail || checkingPhone}
                     className="erica-site-btn primary submit"
                 >
