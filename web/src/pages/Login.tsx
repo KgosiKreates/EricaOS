@@ -89,7 +89,7 @@ function Login() {
             <form onSubmit={handleSubmit} className="erica-form" id="login">
                 <div className="form-header">
                     <img src={sidebarLogo} alt="Erica Logo" className='logo' />
-                    <h1 className='erica-site-heading'>Welcome Back</h1>
+                    <h1 className='site-heading'>Welcome Back</h1>
                 </div>
                 <div className="oauth-login">
                     <button
@@ -104,7 +104,7 @@ function Login() {
                         className="erica-site-btn no-show"
                         onClick={() => showSignUpModal}
                     >
-                        
+
                     </button>
                 </div>
                 <p className="separator site-p">
