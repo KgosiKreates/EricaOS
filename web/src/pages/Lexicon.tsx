@@ -34,7 +34,6 @@ export default function Lexicon () {
     const mainRef = useRef<HTMLElement>(null)
     const stateRef = useRef<HTMLElement>(null)
     type SearchStatus = 'idle' | 'found' | 'not-found' | 'error'
-    const [selectedWord, setSelectedWord] = useState<string | null | undefined>(null) 
     const [searchResults, setSearchResults] = useState<SearchResult[]>([])
     const [searchStatus, setSearchStatus] = useState<SearchStatus>('idle')
     const [searchTerm, setSearchTerm] = useState<string>('')
@@ -98,50 +97,42 @@ export default function Lexicon () {
         return () => clearTimeout(timeout);
     }, [searchTerm]);
 
-    useEffect(() => {
-        if (selectedWord === null) return;
+    const toggleSavedWord = async (wordData: SearchResult) => {
+        const { id, ...savedWord } = wordData;
 
-        const saveWord = async () => {
-            try {
-                const wordData = searchResults.filter(
-                    (word) => word.id === selectedWord
-                )[0];
-
-                const { id, ...savedWord } = wordData;
-
-                await api.post<SearchResult[]>('/lexical/save/', savedWord);
-                
-                setSearchResults((prev) =>
-                    prev.map((word) =>
-                        word.id === selectedWord
-                            ? { ...word, is_saved: true }
-                            : word
-                    )
-                );
-
-                // const save = await api.post('/lexical/save/', savedWord)
-                // setSelectedWords([...selectedWords, Number(selectedWord)])
-
+        try {
+            if (wordData.is_saved) {
+                await api.post('/lexical/unsave/', savedWord);
+            } else {
+                await api.post('/lexical/save/', savedWord);
             }
-    
-            catch (error) {
-                if (axios.isAxiosError(error) && error.status === 409) {
-                    setSelectedWord(null)
-                    // setSelectedWords([...selectedWords, Number(selectedWord)])
-                    console.log("This word is already saved.")
-                } else if (axios.isAxiosError(error) && error.status === 404) {
-                    setSearchStatus('not-found')
+
+            setSearchResults((prev) =>
+                prev.map((word) =>
+                    word.id === id
+                        ? { ...word, is_saved: !word.is_saved }
+                        : word
+                )
+            );
+
+        } catch (error) {
+            if (axios.isAxiosError(error)) {
+                if (error.response?.status === 409) {
+                    console.log(
+                        wordData.is_saved
+                            ? "This word is not saved."
+                            : "This word is already saved."
+                    );
+                } else if (error.response?.status === 404) {
+                    console.log(error.message)
                 } else {
-                    console.log(error)
+                    console.error(error);
                 }
-                
-                console.log(`selected word ID should be ${selectedWord}`)
-                console.log(setSelectedWord(null))
+            } else {
+                console.error(error);
             }
         }
-
-        saveWord()
-    }, [selectedWord])
+    };
 
     // searchWord('hello')
 
@@ -179,7 +170,7 @@ export default function Lexicon () {
                                         <button
                                             className="erica-site-btn primary outline"
                                             data-id={result.id}
-                                            onClick={() => setSelectedWord(result.id)}
+                                            onClick={() => toggleSavedWord(result)}
                                         >
                                             {result.is_saved ? <FaBookmark /> : <FaRegBookmark />}
                                         </button>

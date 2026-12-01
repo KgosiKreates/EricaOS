@@ -106,11 +106,31 @@ class WordSave(generics.ListCreateAPIView):
             status=status.HTTP_201_CREATED
         )
 
-class WordDelete(generics.DestroyAPIView):
+class WordDelete(generics.GenericAPIView):
 
     serializer_class = WordSerializer
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
-        user = self.request.user
-        return Word.objects.filter(user=user)
+        return Word.objects.filter(user=self.request.user)
+
+    def post(self, request, *args, **kwargs):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        word = self.get_queryset().filter(
+            word=serializer.validated_data['word']
+        ).first()
+
+        if not word:
+            return Response(
+                {"detail": "Saved word not found."},
+                status=status.HTTP_404_NOT_FOUND
+            )
+
+        word.delete()
+
+        return Response(
+            {"detail": "Word successfully unsaved."},
+            status=status.HTTP_200_OK
+        )
