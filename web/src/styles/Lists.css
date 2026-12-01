@@ -1,0 +1,137 @@
+main#lists {
+    /* gap: 1rem; */
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+main#lists .main-content {
+    flex: 1;
+    gap: .5rem;
+    display: flex;
+    padding: 1rem .5rem;
+    overflow-y: scroll;
+    flex-direction: column;
+    /* background-color: #f6f6f6; */
+}
+
+.list {
+    display: flex;
+    min-height: 12rem;
+    position: relative;
+    flex-direction: column;
+}
+
+.list .card-body .empty-container {
+    gap: .5rem;
+    display: flex;
+    height: 100%;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.list .card-body .empty-container .erica-site-heading {
+    opacity: .5;
+}
+
+.list .header .details {
+    gap: .25rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-content.empty .empty-container svg {
+    font-size: 3rem;
+}
+
+.list-items {
+    flex: 1;
+    gap: .5rem;
+    display: flex;
+    padding: .5rem;
+    list-style: none;
+    flex-wrap: wrap;
+    position: relative;
+    align-content: start;
+    justify-items: start;
+    /* background-color: var(--backdrop-grey); */
+}
+
+.list-items.ordered {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .25rem;
+    
+    align-content: start;
+    justify-items: start;
+}
+
+.list-item {
+    gap: .5rem;
+    display: flex;
+    cursor: pointer;
+    width: fit-content;
+    max-width: 10rem;
+    font-size: .8rem;
+    color: #000000;
+    border-radius: 2rem;
+    height: min-content;
+    padding: .5rem .5rem;
+    background-color: #a229da1f;
+    transition: .3s ease box-shadow,
+    .3s ease background-color;
+}
+
+.list-item-content {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.list-items.ordered .list-item {
+    width: 100%;
+    max-width: none;
+    border-radius: .25rem;
+}
+
+.list-item:hover {
+    background-color: #a229da44;
+}
+
+.card-actions#modify-list-item {
+    
+}
+
+@media screen and (min-width: 1240px) {
+
+    main#lists .main-content {
+        display: grid;
+        align-content: flex-start;
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    main#lists .main-content.empty {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    main#lists header .action-bar {
+        gap: 1rem;
+        display: flex;
+        align-items: center;
+    }
+    
+    main#lists header .action-bar .erica-site-btn.primary {
+        display: flex;
+        align-items: center;
+    }
+}
+
+@media screen and (min-width: 1600px) {
+    .list {
+        /* max-width: 18rem; */
+        grid-template-columns: repeat(5, 1fr);
+    }
+}

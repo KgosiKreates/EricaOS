@@ -1,0 +1,19 @@
+main#dashboard .main-content {
+    display: flex;
+    padding: .5rem;
+    flex-direction: column;
+}
+
+
+.skeleton-loader.header-username-skeleton {
+	height: 2rem;
+	width: 20%;
+}
+
+@media screen and (min-width: 1240px) {
+    
+    main#dashboard .main-content {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}

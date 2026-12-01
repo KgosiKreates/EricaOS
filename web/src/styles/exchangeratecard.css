@@ -1,0 +1,65 @@
+.card.exchange-rate {
+    gap: 1rem;
+    padding: 1rem;
+    display: flex;
+    overflow: hidden;
+    height: 20rem;
+    background: #ffffff;
+    flex-direction: column;
+    border: 1px solid #e2e2e2;
+	border-radius: var(--global-border-radius);
+	box-shadow: rgba(0, 0, 0, 0.1) -4px 9px 25px -6px;
+}
+
+.card.exchange-rate .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.card.exchange-rate .header .erica-site-heading {
+    font-size: 2rem;
+}
+
+.card.exchange-rate .watched-currencies {
+    flex: 1;
+    gap: .5rem;
+    display: flex;
+    padding: .5rem;
+    list-style: none;
+    overflow-y: scroll;
+    flex-direction: column;
+    background-color: #a229da1f;
+}
+
+.card.exchange-rate .watched-currencies.empty {
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+}
+
+.card.exchange-rate .watched-currencies.empty .site-p {
+    opacity: .5;
+    width: 70%;
+    text-align: center;
+}
+
+.card.exchange-rate .watched-currency {
+    display: flex;
+    padding: .5rem;
+    align-items: center;
+    border-radius: .25rem;
+    background-color: #ffffff;
+    justify-content: space-between;
+}
+
+.card.exchange-rate .watched-currency .erica-site-heading {
+    gap: .25rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.card.exchange-rate .watched-currency .erica-site-heading span {
+    color: #b3b3b3;
+    font-size: .8rem;
+}

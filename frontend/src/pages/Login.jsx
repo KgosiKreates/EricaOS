@@ -42,7 +42,7 @@ function Login() {
             navigate("/dashboard")
         } catch (err) {
             console.error(err);
-            toast.error(err.response.data.detail);
+            toast.error(err.message);
         } finally {
             setLoading(false);
         }

@@ -36,7 +36,7 @@ ALLOWED_HOSTS = [
     '192.168.18.133',
     '127.0.0.1',
     '192.168.2.185',
-    '192.168.0.27',
+    '192.168.0.170',
 ]
 
 if DEBUG:
@@ -71,6 +71,7 @@ INSTALLED_APPS = [
     'notes',
     'finance',
     'clock',
+    'lexical',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',

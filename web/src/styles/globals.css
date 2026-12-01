@@ -1,0 +1,253 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist+Mono:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+:root {
+	--border-grey: #ebebeb;
+	--backdrop-grey: #f7f7f7;
+	--erica-fuschia: #AC00C7;
+	--text-primary: #1E1E1E;
+	--global-border-radius: .25rem
+}
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family: 'Geist', 'Inter';
+	-webkit-font-smoothing: antialiased;
+  	-moz-osx-font-smoothing: grayscale;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.site-heading {
+	font-weight: 500;
+}
+
+.site-text {
+	font-size: .9rem;
+}
+
+.site-toast {
+	gap: 1rem !important;
+	border: 1px solid #00000030 !important;
+	border-radius: var(--global-border-radius) !important;
+	background-color: #ffffff !important;
+}
+
+.site-toast .toast-icon svg {
+	width: 1.4rem;
+	height: 1.4rem;
+}
+
+.site-toast .toast-description {
+	color: #000000 !important;
+	opacity: .65 !important;
+}
+
+.erica-form {
+	gap: 1rem;
+	display: flex;
+	padding: 1rem;
+	flex-direction: column;
+}
+
+.erica-form .form-input {
+	width: 100%;
+	display: flex;
+	border: 1px solid #ccc;
+	background-color: #f6f6f6;
+	border-radius: var(--global-border-radius);
+}
+
+.erica-input-field,
+.erica-textarea {
+	width: 100%;
+	border: none;
+	padding: 1rem;
+	font-size: .9rem;
+	background: none;
+	font-weight: 500;
+	outline: none;
+}
+
+.erica-textarea {
+	resize: none;
+	min-height: 10rem;
+}
+
+.erica-checkbox {
+	gap: .5rem;
+	width: 100%;
+	display: flex;
+	font-size: .8rem;
+	align-items: center;
+}
+
+.erica-form input[type="checkbox"] {
+	width: 1.5rem;
+	height: 1.5rem;
+	accent-color: var(--erica-fuschia);
+}
+
+.erica-title-field {
+	border: none;
+	outline: none;
+	font-weight: 500;
+	font-size: 1.5rem;
+}
+
+.erica-title-field::placeholder {
+	opacity: .5;
+}
+
+.erica-site-btn {
+	border: none;
+	display: grid;
+	padding: .5rem;
+	cursor: pointer;
+	place-items: center;
+	border-radius: var(--global-border-radius);
+	transition: .3s ease background-color,
+				.3s ease color;
+}
+
+.erica-site-btn svg {
+	color: #ffffff;
+	font-size: 1.1rem;
+}
+
+.erica-site-btn.primary.outline {
+	padding: 0;
+	border: none;
+	font-size: 1.2rem;
+	background-color: transparent !important;
+}
+
+.erica-site-btn.primary.outline svg {
+	color: #000000 !important;
+}
+
+.erica-site-btn.primary.outline:hover svg {
+	color: var(--erica-fuschia);
+}
+
+.erica-site-btn.primary{
+	color: #ffffff;
+	font-weight: 500;
+	border: 2px solid var(--erica-fuschia);
+	background-color: #AC00C7;
+}
+
+.erica-site-btn.secondary{
+	color: #ffffff;
+	font-weight: 500;
+	border: 2px solid #000000;
+	background-color: #000000;
+}
+
+.erica-site-btn.primary:hover {
+	color: var(--erica-fuschia);
+	background-color: transparent;
+}
+
+.erica-site-btn.secondary:hover {
+	color: #000000;
+	background-color: transparent;
+}
+
+.erica-site-link {
+	cursor: pointer;
+	color: #000000;
+	font-size: .9rem;
+	position: relative;
+	font-weight: 500;
+}
+
+.erica-site-link::after {
+	left: 0;
+	width: 100%;
+	height: 1px;
+	bottom: .2rem;
+	position: absolute;
+	background-color: #AC00C7;
+	transition: .3s ease transform;
+}
+
+.erica-site-link:hover::after {
+	left: 50%;
+	bottom: .2rem;
+	transition: .3s ease transform;
+}
+
+.erica-site-link span {
+	color: var(--erica-fuschia);
+}
+
+.erica-select {
+	border: none;
+	padding: .5rem;
+	cursor: pointer;
+	background: none;
+	border-radius: var(--global-border-radius);
+	transition: .3s ease background-color;
+}
+
+.erica-select:hover {
+	background-color: #AC00C720;
+}
+
+.site-subtext {
+	opacity: .5;
+	font-size: .8rem;
+}
+
+.site-subtext.primary {
+	color: var(--text-primary);
+}
+
+.site-subtext.accent {
+	color: var(--erica-fuschia);
+}
+
+.skeleton-loader {
+	border-radius: .25rem;
+	animation: skeletonLoader 1s ease-in-out infinite;
+}
+
+.main-content {
+	padding: 1rem;
+}
+
+main header {
+    justify-content: space-between;
+}
+
+.main-content.empty {
+    display: grid;
+    place-items: center;
+}
+
+.main-content.empty .empty-container {
+    gap: 1rem;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+@keyframes skeletonLoader {
+	0% {
+		background-color: #a229da1f;
+	}
+
+	50% {
+		background-color: transparent;
+	}
+
+	100% {
+		background-color: #a229da1f;
+	}
+}

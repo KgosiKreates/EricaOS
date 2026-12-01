@@ -13,6 +13,7 @@ urlpatterns = [
     path('clock/', include('clock.urls')),
     path('api/', include('api.urls')),
     path('finance/', include('finance.urls')),
+    path('lexical/', include('lexical.urls')),
 
     path('api-auth/', include("rest_framework.urls")),
 

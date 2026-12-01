@@ -43,11 +43,11 @@ api.interceptors.response.use(
                 try {
                     return await api(originalRequest);
                 } catch (retryErr) {
-                    retryErr.message = "Slow or no connection. Check your internet and try again.";
+                    retryErr.message = "Couldn't reach the server. Check your connection and try again.";
                     return Promise.reject(retryErr);
                 }
             }
-            error.message = "Slow or no connection. Check your internet and try again.";
+            error.message = "Couldn't reach the server. Check your connection and try again.";
             return Promise.reject(error);
         }
 

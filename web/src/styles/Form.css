@@ -1,0 +1,172 @@
+.erica-form {
+  	width: 100%;
+	margin-bottom: 2rem;
+	/* align-items: center; */
+}
+
+.erica-form .form-header {
+	display: flex;
+	align-items: center;
+	flex-direction: column;
+}
+
+.manual-login {
+	gap: 1rem;
+	display: flex;
+	flex-direction: column;
+}
+
+.oauth-login {
+	gap: .5rem;
+	display: flex;
+	align-items: center;
+}
+
+.oauth-login .erica-site-btn {
+	gap: .5rem;
+	display: flex;
+	color: #000;
+	font-weight: 600;
+	align-items: center;
+	justify-content: center;
+	background: linear-gradient(to bottom, #ffffff, #f7f7f7);
+	box-shadow: rgba(9, 30, 66, 0.25) 0px 1px 1px, rgba(9, 30, 66, 0.13) 0px 0px 1px 1px;
+}
+
+.oauth-login .erica-site-btn svg {
+	font-size: 1.2rem;
+	color: #000;
+}
+
+#register.erica-form .form-block {
+	gap: .5rem;
+	display: grid;
+	width: 100%;
+	grid-template-columns: 1fr 1fr;
+}
+
+.erica-form .dual-input {
+	display: flex;
+}
+
+.erica-form .toggle-privacy {
+	width: 20%;
+	height: 100%;
+	border: none;
+	display: grid;
+	color: #ccc;
+	font-size: 1.25rem;
+	place-items: center;
+	background: none;
+	cursor: pointer;
+}
+
+.erica-form .separator {
+	text-align: center;
+	/* padding: .5rem 0; */
+	position: relative;
+}
+
+.erica-form .separator::before {
+	left: 0;
+	top: 50%;
+	width: 45%;
+	height: 1px;
+	content: '';
+	position: absolute;
+	background-color: #ccc;
+	transform: translateY(-50%);
+}
+
+.erica-form .separator::after {
+	top: 50%;
+	right: 0;
+	width: 45%;
+	height: 1px;
+	content: '';
+	position: absolute;
+	background-color: #ccc;
+	transform: translateY(-50%);
+}
+
+.erica-form .toggle-privacy.toggled {
+	color: var(--erica-fuschia);
+}
+
+.erica-form .erica-site-btn {
+	width: 100%;
+	padding: 1rem;
+	font-size: .9rem;
+	font-weight: 500;
+  	transition: background-color 0.2s ease-in-out;
+}
+
+.erica-form .erica-site-heading {
+	font-size: 7vw;
+	margin: 2rem 0;
+}
+
+.form-button:hover {
+	opacity: .9rem;
+}
+
+@media screen and (min-width: 720px) {
+		
+	.erica-form {
+		width: 40rem;
+	}
+	
+	.erica-form .erica-site-heading {
+		font-size: 5vw;
+	}
+
+}
+
+@media screen and (min-width: 960px) {
+		
+	.erica-form {
+		width: 30rem;
+	}
+	
+	.erica-form .erica-site-heading {
+		font-size: 3vw;
+	}
+
+}
+
+@media screen and (min-width: 1240px) {
+    
+	.erica-form {
+		width: 30rem;
+	}
+
+	.erica-form .erica-site-heading {
+		font-size: 1.5vw;
+		margin: 1rem 0;
+	}
+	
+	.erica-form .erica-site-btn {
+		padding: .5rem;
+		font-size: .8rem;
+	}
+	
+	.erica-form .toggle-privacy {
+		width: 15%;
+	}
+}
+
+@media screen and (min-width: 1400px) {
+
+	.erica-form .erica-site-heading {
+		margin: 2rem 0;
+	}
+	
+	.erica-input-field,
+	.erica-textarea {
+		padding: .75rem;
+	}
+	
+	.erica-form .erica-site-btn {
+		padding: .75rem;
+	}
+}
