@@ -1,6 +1,7 @@
 main#dashboard .main-content {
+    flex: 1;
     display: flex;
-    padding: .5rem;
+    padding: 1%;
     flex-direction: column;
 }
 

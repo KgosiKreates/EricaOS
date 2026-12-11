@@ -1,7 +1,8 @@
-import '../../styles/modal.css'
+import '../../styles/card.css'
 import type { ReactNode } from 'react';
 
 interface CardProps {
+    id?: string;
     header?: ReactNode;
     body?: ReactNode;
     footer?: ReactNode;
@@ -9,9 +10,9 @@ interface CardProps {
     className?: string;
 }
 
-function Card({ header, body, footer, actions, className = '' }: CardProps) {
+function Card({ id, header, body, footer, actions, className = '' }: CardProps) {
     return (
-        <div className={`erica-card ${className}`}>
+        <div id={id} className={`erica-card ${className}`}>
             {header && (
                 <div className="card-header">
                     {header}

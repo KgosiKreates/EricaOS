@@ -1,6 +1,7 @@
 import '../styles/dashboard.css'
 import { useEffect, useRef } from "react";
-// import ExchangeRateCard from '../components/ExchangeRateCard';
+import { WordoftheDay } from './Lexicon';
+import ExchangeRateCard from '../components/ExchangeRateCard';
 import { useOutletContext } from 'react-router-dom';
 // import SkeletonLoader from '../components/SkeletonLoader';
 
@@ -44,8 +45,8 @@ function Dashboard() {
                 }
             </header>
             <div className="main-content">
-                {/* <ExchangeRateCard /> */}
-                Dashboard
+                <ExchangeRateCard />
+                <WordoftheDay />
             </div>
         </>
     )

@@ -14,7 +14,7 @@ interface ModalChoice {
 }
 
 interface ModalProps {
-    body: ReactNode;
+    body: ReactNode;    
     footer?: ReactNode;
     onClose: () => void;
     modalId?: string;

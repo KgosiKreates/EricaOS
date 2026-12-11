@@ -2,6 +2,7 @@ import api from "../api/api";
 import { useState } from "react";
 import { useEffect, useRef } from "react"
 import { useOutletContext } from "react-router-dom";
+import { toast } from "sonner";
 
 import axios from "axios";
 import '../styles/Lexicon.css'
@@ -29,12 +30,155 @@ type SearchResult = {
     is_saved: boolean;
 };
 
+export function WordoftheDay () {
+
+    type WordStatus = 'idle' | 'found' | 'not-found'
+
+    const [word, setWord] = useState<SearchResult | null>(null)
+    const [wordStatus, setWordStatus] = useState<WordStatus>('idle')
+
+    const toggleSavedWord = async () => {
+        if (!word) return;
+
+        try {
+            if (word.is_saved) {
+                await api.post('/lexical/unsave/', word);
+                word.is_saved = false
+                toast.success("Gone but no forgotten", {description: "This word has been removed from your lexicon."})
+            } else {
+                await api.post('/lexical/save/', word);
+                word.is_saved = true
+                toast.success("Leleme le a rutega.", {description: "This word has been added from your lexicon."})
+            }
+
+        } catch (error) {
+            if (axios.isAxiosError(error)) {
+                if (error.response?.status === 409) {
+                    console.log(
+                        word.is_saved
+                            ? toast.info("This word is not saved.")
+                            : toast.info("This word is already saved.")
+                    );
+                } else if (error.response?.status === 404) {
+                    console.log(error.message)
+                } else {
+                    console.error(error);
+                }
+            } else {
+                console.error(error);
+            }
+        }
+    };
+
+    const getWordoftheDay = async () => {
+        try {
+            setWordStatus('idle')
+            const res = await api.get<SearchResult>('lexical/wordoftheday/')
+            res.data.is_saved = true
+            setWord(res.data)
+            setWordStatus('found');
+        } catch (error) {
+            setWordStatus('not-found')
+        }
+    }
+
+    useEffect(() => {
+        getWordoftheDay();
+    }, [])
+
+    return (<>
+            <Card id="dashboard-lexicon" className={`site-card lexicon-card ${wordStatus}`}
+                header={<>
+                        <h3 className="site-heading">
+                            Word of the Day
+                        </h3>
+                        {word && wordStatus === 'found' && (
+                            <button
+                                className="site-btn primary outline"
+                                data-id={word.id}
+                                onClick={() => toggleSavedWord()}
+                            >
+                                {word.is_saved ? <FaBookmark /> : <FaRegBookmark />}
+                            </button>
+                        )}
+                    </>}
+
+                body={
+                    <>
+                        {word && wordStatus === 'found' && (
+                            <>
+                                <h4 className="site-heading">
+                                    {word.word}
+                                    <span className="site-subtext accent">
+                                        {word.phonetic || "[phonetic not available]"} • {word.part_of_speech}
+                                    </span>
+                                </h4>
+
+                                <p className="site-text definition">
+                                    {word.definition}
+                                </p>
+
+                                <div className="word-example">
+                                    <p className="example site-subtext primary">
+                                        example
+                                    </p>
+                                    <p className="site-text example">
+                                        {word.example ? `“${word.example}”` : "[no example]"}
+                                    </p>
+                                </div>
+                            </>
+                        )}
+
+                        {wordStatus === 'idle' && (
+                            <p className="site-subtext primary">fetching your Word of the Day</p>
+                        )}
+
+                        {wordStatus === 'not-found' && (<>
+                            <h3 className="site-heading">Your Lexicon is empty</h3>
+                            <p className="site-subtext primary">Once you save words to your lexicon, they'll appear here on your <span>Word of the Day</span></p>
+                            <a href="/dashboard/lexicon/" className="site-btn primary">Go to Lexical</a>
+                        </>)}
+                    </>
+                }
+
+                footer={
+                    word && wordStatus === 'found' && (<>
+                        <div className="footer-block">
+                            <p className="site-subtext primary">Synonyms</p>
+                            <ul className="synonyms">
+                                {word?.synonyms?.length ? 
+                                (word?.synonyms.map((synonym, idx) => (
+                                    <li className="site-badge secondary" key={idx}>{synonym}</li>
+                                )))
+                                : 
+                                (<li className="site-badge secondary">Synonyms not available</li>)
+                                }
+                            </ul>
+                        </div>
+                        <div className="footer-block">
+                            <p className="site-subtext primary">Antonyms</p>
+                            <ul className="antonyms">
+                                {word?.antonyms?.length ? 
+                                (word?.antonyms.map((antonym, idx) => (
+                                    <li className="site-badge secondary" key={idx}>{antonym}</li>
+                                )))
+                                : 
+                                (<li className="site-badge secondary">Antonyms not available</li>)
+                                }
+                            </ul>
+                        </div>
+                    </>)}
+            />
+    </>)
+}
+
 export default function Lexicon () {
 
     const mainRef = useRef<HTMLElement>(null)
     const stateRef = useRef<HTMLElement>(null)
     type SearchStatus = 'idle' | 'found' | 'not-found' | 'error'
     const [searchResults, setSearchResults] = useState<SearchResult[]>([])
+    const [savedLexicon, setSavedLexicon] = useState<SearchResult[]>([])
     const [searchStatus, setSearchStatus] = useState<SearchStatus>('idle')
     const [searchTerm, setSearchTerm] = useState<string>('')
     const { setActiveScene } = useOutletContext<OutletContextType>();
@@ -87,6 +231,7 @@ export default function Lexicon () {
                 if (axios.isAxiosError(error) && error.response?.status == 404) {
                     setSearchStatus('not-found')
                     setSearchResults([])
+                    toast.error(error.response?.data.detail, {description: "Check for any spelling mistakes, or reload and try again"})
                 } else {
                     setSearchStatus('error')
                 }
@@ -96,6 +241,25 @@ export default function Lexicon () {
 
         return () => clearTimeout(timeout);
     }, [searchTerm]);
+
+    useEffect(() => {
+        const getSavedWords = async () => {
+            try {
+                const res = await api.get<SearchResult[]>('/lexical/saved/');
+                setSavedLexicon(
+                    res.data.map(({ id, ...word }) => ({
+                        id,
+                        ...word,
+                        is_saved: true,
+                    }))
+                );
+            } catch (error) {
+                console.error(error);
+            }
+        };
+
+        getSavedWords();
+    }, []);
 
     const toggleSavedWord = async (wordData: SearchResult) => {
         const { id, ...savedWord } = wordData;
@@ -115,13 +279,24 @@ export default function Lexicon () {
                 )
             );
 
+            // Update saved lexicon
+            if (wordData.is_saved) {
+                setSavedLexicon((prev) =>
+                    prev?.filter((word) => word.word !== wordData.word)
+                );
+            } else {
+                setSavedLexicon((prev) =>
+                    prev ? [...prev, { ...wordData, is_saved: true }] : prev
+                );
+            }
+
         } catch (error) {
             if (axios.isAxiosError(error)) {
                 if (error.response?.status === 409) {
                     console.log(
                         wordData.is_saved
-                            ? "This word is not saved."
-                            : "This word is already saved."
+                            ? toast.info("This word is not saved.")
+                            : toast.info("This word is already saved.")
                     );
                 } else if (error.response?.status === 404) {
                     console.log(error.message)
@@ -142,12 +317,11 @@ export default function Lexicon () {
                 <h3 className="site-heading">
                     {searchStatus == 'found' ? `Results for "${searchTerm}"`: "Lexical"}
                 </h3>
-                <div id="searchbar">
-                    <IoSearch />
+                <div className="site-searchbar">
+                    <IoSearch className="site-icon"/>
                     <input 
                         type="search"
                         name="search-input"
-                        className='search-input'
                         onChange={(e) => setSearchTerm(e.currentTarget.value)}
                         placeholder={`Search Words...`}
                         value={searchTerm}
@@ -159,7 +333,7 @@ export default function Lexicon () {
                     {searchStatus === 'found' && 
                     (<>
                         {searchResults.map((result, idx) => (
-                            <Card key={idx}
+                            <Card className="lexicon-card site-card" key={idx}
                                 header={<>
                                         <h3 className="site-heading">
                                             {result.word}
@@ -168,7 +342,7 @@ export default function Lexicon () {
                                             </span>
                                         </h3>
                                         <button
-                                            className="erica-site-btn primary outline"
+                                            className="site-btn primary outline"
                                             data-id={result.id}
                                             onClick={() => toggleSavedWord(result)}
                                         >
@@ -188,6 +362,33 @@ export default function Lexicon () {
                                             {result.example ? `“${result.example}”` : "[no example]"}
                                         </p>
                                     </div>
+                                </>}
+
+                                footer={<>
+                                <div className="footer-block">
+                                    <p className="site-subtext primary">Synonyms</p>
+                                    <ul className="synonyms">
+                                        {result.synonyms?.length ? 
+                                        (result.synonyms.map((synonym, idx) => (
+                                            <li className="site-badge secondary" key={idx}>{synonym}</li>
+                                        )))
+                                        : 
+                                        (<li className="site-badge secondary">Synonyms not available</li>)
+                                        }
+                                    </ul>
+                                </div>
+                                <div className="footer-block">
+                                    <p className="site-subtext primary">Antonyms</p>
+                                    <ul className="antonyms">
+                                        {result.antonyms?.length ? 
+                                        (result.antonyms.map((antonym, idx) => (
+                                            <li className="site-badge secondary" key={idx}>{antonym}</li>
+                                        )))
+                                        : 
+                                        (<li className="site-badge secondary">Antonyms not available</li>)
+                                        }
+                                    </ul>
+                                </div>
                                 </>}
                             />
                         ))}
@@ -213,6 +414,83 @@ export default function Lexicon () {
                             start showing up in your "Word of the day" collection
                         </p>
                     </>)}
+                </section>
+                <section id="saved-lexicon" >
+                    <h3 className="site-heading">Your Lexicon</h3>
+                    <div className='grid'>
+                        {savedLexicon ? (<>
+                            {savedLexicon.map((word, idx) => (
+                                <Card className="lexicon-card site-card" key={idx}
+                                    header={<>
+                                            <h3 className="site-heading">
+                                                {word.word}
+                                                <span className="site-subtext accent">
+                                                    {word.phonetic ? word.phonetic : "[phonetic not available]"} • {word.part_of_speech}
+                                                </span>
+                                            </h3>
+                                            <button
+                                                className="site-btn primary outline"
+                                                data-id={word.id}
+                                                onClick={() => toggleSavedWord(word)}
+                                            >
+                                                {word.is_saved ? <FaBookmark /> : <FaRegBookmark />}
+                                            </button>
+                                        </>}
+
+                                    body={<>
+                                        <p className="site-text definition">
+                                            {word.definition}
+                                        </p>
+                                        <div className="word-example">
+                                            <p className="example site-subtext primary">
+                                                example
+                                            </p>
+                                            <p className="site-text example">
+                                                {word.example ? `“${word.example}”` : "[no example]"}
+                                            </p>
+                                        </div>
+                                    </>}
+
+                                    footer={<>
+                                        <div className="footer-block">
+                                            <p className="site-subtext primary">Synonyms</p>
+                                            <ul className="synonyms">
+                                                {word.synonyms?.length ? 
+                                                (word.synonyms.map((synonym, idx) => (
+                                                    <li className="site-badge secondary" key={idx}>{synonym}</li>
+                                                )))
+                                                : 
+                                                (<li className="site-badge secondary">Synonyms not available</li>)
+                                                }
+                                            </ul>
+                                        </div>
+                                        <div className="footer-block">
+                                            <p className="site-subtext primary">Antonyms</p>
+                                            <ul className="antonyms">
+                                                {word.antonyms?.length ? 
+                                                (word.antonyms.map((antonym, idx) => (
+                                                    <li className="site-badge secondary" key={idx}>{antonym}</li>
+                                                )))
+                                                : 
+                                                (<li className="site-badge secondary">Antonyms not available</li>)
+                                                }
+                                            </ul>
+                                        </div>
+                                    </>}
+                                />
+                            ))}
+                        </>) :
+                        (<>
+                            <GiArchiveResearch />
+                            <h2 className="site-heading">
+                                No saved words
+                            </h2>
+                            <p className="site-text">
+                                Once you save words to your lexicon, and they'll
+                                start showing up in your "Word of the day" collection
+                            </p>
+                        </>)}
+                    </div>
                 </section>
             </div>
         </>

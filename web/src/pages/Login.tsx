@@ -94,14 +94,14 @@ function Login() {
                 <div className="oauth-login">
                     <button
                         type='button'
-                        className="erica-site-btn"
+                        className="site-btn"
                         onClick={login_with_google}
                     >
                         <FcGoogle /> Sign in with google
                     </button>
                     <button
                         type='button'
-                        className="erica-site-btn no-show"
+                        className="site-btn no-show"
                         onClick={() => showSignUpModal}
                     >
 
@@ -137,7 +137,7 @@ function Login() {
                     </div>
                     <button
                         type="submit"
-                        className="erica-site-btn primary submit"
+                        className="site-btn primary submit"
                     >
                         {loading ? "Signing In..." : "Sign In"}
                     </button>

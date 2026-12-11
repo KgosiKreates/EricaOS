@@ -2,28 +2,22 @@
     --global-border-radius: .25rem
 }
 
-#root {
+body {
+	padding: 1rem;
 	background-color: var(--backdrop-grey);
 }
 
+#root {
+	gap: 1rem;
+	width: 100%;
+	height: 100%;
+	border-radius: var(--global-border-radius);
+}
+
 #root.dash-layout {
-	width: 100vw;
 	display: flex;
-	height: 100dvh;
     align-items: center;
     flex-direction: column;
-	border: 1px solid #e0e0e0;
-}
-
-#root.dash-layout #sidebar, 
-#root.dash-layout main {
-	background-color: #ffffff;
-	/* border-radius: var(--global-border-radius); */
-	/* box-shadow: rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 1px 2px 0px; */
-}
-
-#root.dash-layout #sidebar {
-	
 }
 
 #root.dash-layout main header{
@@ -31,28 +25,29 @@
 	display: flex;
 	padding: 0 .5rem;
 	align-items: center;
-	background-color: #ffffff;
 }
 
 #root.dash-layout main {
 	flex: 1;
 	width: 100%;
+	display: flex;
+	flex-direction: column;
+	background-color: #ffffff;
+	border: 1px solid var(--border-grey);
+	border-radius: var(--global-border-radius);
+	box-shadow: rgba(14, 63, 126, 0.04) 0px 0px 0px 1px, rgba(42, 51, 69, 0.04) 0px 1px 1px -0.5px, rgba(42, 51, 70, 0.04) 0px 3px 3px -1.5px, rgba(42, 51, 70, 0.04) 0px 6px 6px -3px, rgba(14, 63, 126, 0.04) 0px 12px 12px -6px, rgba(14, 63, 126, 0.04) 0px 24px 24px -12px;
 }
 
 @media screen and (min-width: 1240px) {
 	#root.dash-layout {
-		padding: .5rem;
 		flex-direction: row;
 	}
 	
 	#root.dash-layout #sidebar {
-		border: 2px solid var(--backdrop-grey);
 	}
 	
 	#root.dash-layout main {
 		height: 100%;
-		border-right: 2px solid var(--backdrop-grey);
-		border-block: 2px solid var(--backdrop-grey);
 	}
 
 	#root.dash-layout main header{

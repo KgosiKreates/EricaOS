@@ -67,8 +67,8 @@ function Nav () {
                     </li>
                 </ul>
                 <div className="nav-actions">
-                    <Link to="/login" className='erica-site-btn primary'>Sign in</Link>
-                    <Link to="/sign-up" className='erica-site-btn secondary'>Sign Up</Link>
+                    <Link to="/login" className='site-btn primary'>Sign in</Link>
+                    <Link to="/sign-up" className='site-btn secondary'>Sign Up</Link>
                 </div>
             </div>
         </nav>

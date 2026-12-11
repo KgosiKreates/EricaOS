@@ -22,7 +22,7 @@
 	align-items: center;
 }
 
-.oauth-login .erica-site-btn {
+.oauth-login .site-btn {
 	gap: .5rem;
 	display: flex;
 	color: #000;
@@ -33,7 +33,7 @@
 	box-shadow: rgba(9, 30, 66, 0.25) 0px 1px 1px, rgba(9, 30, 66, 0.13) 0px 0px 1px 1px;
 }
 
-.oauth-login .erica-site-btn svg {
+.oauth-login .site-btn svg {
 	font-size: 1.2rem;
 	color: #000;
 }
@@ -93,7 +93,7 @@
 	color: var(--erica-fuschia);
 }
 
-.erica-form .erica-site-btn {
+.erica-form .site-btn {
 	width: 100%;
 	padding: 1rem;
 	font-size: .9rem;
@@ -101,7 +101,7 @@
   	transition: background-color 0.2s ease-in-out;
 }
 
-.erica-form .erica-site-heading {
+.erica-form .site-heading {
 	font-size: 7vw;
 	margin: 2rem 0;
 }
@@ -116,7 +116,7 @@
 		width: 40rem;
 	}
 	
-	.erica-form .erica-site-heading {
+	.erica-form .site-heading {
 		font-size: 5vw;
 	}
 
@@ -128,7 +128,7 @@
 		width: 30rem;
 	}
 	
-	.erica-form .erica-site-heading {
+	.erica-form .site-heading {
 		font-size: 3vw;
 	}
 
@@ -140,12 +140,12 @@
 		width: 30rem;
 	}
 
-	.erica-form .erica-site-heading {
+	.erica-form .site-heading {
 		font-size: 1.5vw;
 		margin: 1rem 0;
 	}
 	
-	.erica-form .erica-site-btn {
+	.erica-form .site-btn {
 		padding: .5rem;
 		font-size: .8rem;
 	}
@@ -157,7 +157,7 @@
 
 @media screen and (min-width: 1400px) {
 
-	.erica-form .erica-site-heading {
+	.erica-form .site-heading {
 		margin: 2rem 0;
 	}
 	
@@ -166,7 +166,7 @@
 		padding: .75rem;
 	}
 	
-	.erica-form .erica-site-btn {
+	.erica-form .site-btn {
 		padding: .75rem;
 	}
 }

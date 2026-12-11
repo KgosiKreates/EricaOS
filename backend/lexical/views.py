@@ -1,11 +1,13 @@
 import requests
 from .models import Word
+from random import randint
 from rest_framework import status
 from django.shortcuts import render
 from rest_framework.views import APIView
 from rest_framework import generics
 from rest_framework.response import Response
 from .serializers import WordSerializer
+from rest_framework.exceptions import NotFound  
 from rest_framework.permissions import AllowAny, IsAuthenticated
 
 # Create your views here.
@@ -134,3 +136,31 @@ class WordDelete(generics.GenericAPIView):
             {"detail": "Word successfully unsaved."},
             status=status.HTTP_200_OK
         )
+
+
+class SavedLexicon(generics.ListAPIView):
+
+    serializer_class = WordSerializer
+    permission_classes = [IsAuthenticated]
+
+    def get_queryset(self):
+        return Word.objects.filter(
+            user=self.request.user
+        )
+
+
+class WordoftheDay(generics.RetrieveAPIView):
+
+    serializer_class = WordSerializer
+    permission_classes = [IsAuthenticated]
+
+    def get_queryset(self):
+        return Word.objects.filter(user=self.request.user)
+
+    def get_object(self):
+        word = self.get_queryset().order_by('?').first()
+
+        if not word:
+            raise NotFound("Your lexicon is empty.")
+
+        return word

@@ -75,14 +75,14 @@ function Sidebar ({profile, activeScene}: SidebarProps) {
                     <button
                         type="submit"
                         onClick={() => setSidebarDropped(prev => !prev)}
-                        className="erica-site-btn menu-toggle drop"
+                        className="site-btn menu-toggle drop"
                     >
                         <BiMenuAltRight />
                     </button>
                     <button
                         type="submit"
                         onClick={() => setSidebarExpanded(prev => !prev)}
-                        className="erica-site-btn menu-toggle expand"
+                        className="site-btn menu-toggle expand"
                     >
                         <BiMenuAltRight />
                     </button>
