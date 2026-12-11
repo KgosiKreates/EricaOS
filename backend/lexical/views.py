@@ -20,7 +20,7 @@ class LookupWordView(APIView):
         try:
             res = requests.get(api_url, timeout=10)
 
-            print(res.json())
+            print("THE BAD OUTPUT --->", res.json())
 
         except requests.RequestException:
             return Response(
