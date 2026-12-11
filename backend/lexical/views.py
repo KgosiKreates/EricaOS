@@ -20,6 +20,8 @@ class LookupWordView(APIView):
         try:
             res = requests.get(api_url, timeout=10)
 
+            print(res)
+
         except requests.RequestException:
             return Response(
                 {"detail": "Dictionary Service Unavailable"},
