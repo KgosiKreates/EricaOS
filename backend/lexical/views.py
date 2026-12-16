@@ -20,7 +20,6 @@ class LookupWordView(APIView):
         try:
             res = requests.get(api_url, timeout=10)
 
-            print("THE BAD OUTPUT --->", res.json())
 
         except requests.RequestException:
             return Response(
@@ -31,10 +30,20 @@ class LookupWordView(APIView):
         if res.status_code == 404:
             return Response({"detail": "Word not found"}, status=status.HTTP_404_NOT_FOUND)
         if not res.ok:
+            print("DICTIONARY API STATUS:", res.status_code)
+            print("DICTIONARY API RESPONSE:", res.text)
+
             return Response(
-                {"detail": "Dictionary service error."},
+                {
+                    "detail": "Dictionary service error.",
+                    "upstream_status": res.status_code,
+                },
                 status=status.HTTP_502_BAD_GATEWAY,
             )
+            # return Response(
+            #     {"detail": "Dictionary service error."},
+            #     status=status.HTTP_502_BAD_GATEWAY,
+            # )
 
         entries = res.json()
         # print(entries)

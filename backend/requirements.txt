@@ -19,9 +19,9 @@ oauthlib==3.3.1
 packaging==26.2
 phonenumbers==9.0.30
 pillow==12.3.0
-psycopg==3.3.4
-psycopg-binary==3.3.4
-psycopg2-binary==2.9.12
+psycopg
+psycopg-binary
+psycopg2-binary
 pyasn1==0.6.4
 pyasn1_modules==0.4.2
 pycountry==26.2.16
