@@ -12,7 +12,7 @@ interface CardProps {
 
 function Card({ id, header, body, footer, actions, className = '' }: CardProps) {
     return (
-        <div id={id} className={`erica-card ${className}`}>
+        <div id={id} className={`site-card ${className}`}>
             {header && (
                 <div className="card-header">
                     {header}

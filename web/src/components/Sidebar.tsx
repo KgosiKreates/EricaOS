@@ -10,6 +10,7 @@ import { BiMenuAltRight } from "react-icons/bi";
 import { useEffect, useRef, useState } from 'react';
 import { PiUserFill } from "react-icons/pi";
 import { MdDashboard } from "react-icons/md";
+import { LuUtensilsCrossed } from "react-icons/lu"
 import { MdOutlineLibraryBooks } from "react-icons/md";
 
 type Profile = {
@@ -107,6 +108,14 @@ function Sidebar ({profile, activeScene}: SidebarProps) {
                                 Lexicon
                             </Link>
                         </li>
+                        <li className={`${activeScene === 'lexicon' ? 'active' : ''}`} onClick={(e) => updateActivePill(e.currentTarget)}>
+                            <Link
+                                onClick={() => sidebarOnClose}
+                                to="lexicon">
+                                <LuUtensilsCrossed className='link-icon' />
+                                Culinary
+                            </Link>
+                        </li>
                     </ul>
                 </div>
                 <div className={`sidebar-footer ${avatar ? '' : 'loading'}`}>
@@ -115,7 +124,7 @@ function Sidebar ({profile, activeScene}: SidebarProps) {
                         "nothing"
                     ) : (
                         <>
-                            <button className="erica-site-btn user-toggle">
+                            <button className="site-btn user-toggle">
                                 <span className="user-icon">
                                     {avatar ? (
                                         <img src={avatar} alt="" />
@@ -128,7 +137,7 @@ function Sidebar ({profile, activeScene}: SidebarProps) {
 
                             <button
                                 onClick={handleLogout}
-                                className="erica-site-btn user-logout"
+                                className="site-btn user-logout"
                             >
                                 {loggingOut ? "Logging Out..." : <RxExit />}
                             </button>

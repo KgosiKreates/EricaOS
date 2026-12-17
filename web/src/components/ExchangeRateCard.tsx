@@ -1,11 +1,14 @@
 import api from "../api/api";
 import '../styles/exchangeratecard.css'
+import Card from "./EricaUI/Card";
+import Modal from "./EricaUI/Modal";
+import { TiPin } from "react-icons/ti"
+import { TiPinOutline } from "react-icons/ti"
 import { useEffect, useState } from "react";
 
 interface Currency {
-    code: string;
     name: string;
-    symbol: string;
+    currency_code: string;
 }
 
 interface CurrencyRate {
@@ -19,9 +22,19 @@ interface CurrencyResponse {
     rates: CurrencyRate[];
 }
 
+interface RatesLookupResponse {
+    base: string;
+    rates: Record<string, number>;
+}
+
+type RateStatus = "idle" | "loading" | "unavailable" | "found"
 
 function ExchangeRateCard() {
+    const [rateModal, setRateModal] = useState(false)
+    const [availableRates, setAvailableRates] = useState<RatesLookupResponse | null>(null)
+    const [addedRates, setAddedRates] = useState<string[]>([])
     const [rates, setRates] = useState<CurrencyResponse | null>(null);
+    const [rateStatus, setRateStatus] = useState<RateStatus>('idle')
 
     useEffect(() => {
         const fetchExchangeRates = async () => {
@@ -32,17 +45,87 @@ function ExchangeRateCard() {
         fetchExchangeRates();
     }, []);
 
+    const closeRateModal = () => {
+        setAddedRates([])
+        setRateModal(false)
+    }
+
+    const openRateModal = async () => {
+        setRateStatus("loading")
+        setRateModal(true)
+        const ratesRes = (await api.get<RatesLookupResponse>('/finance/rates/ZAR/'))
+        setAvailableRates(ratesRes.data)
+        setRateStatus("found")
+    }
+
+    const updateRates = async () => {
+
+    }
+
+    const toggleRate = (code: string) => {
+        setAddedRates(prev =>
+            prev.includes(code) ? prev.filter(c => c !== code) : [...prev, code]
+        )
+    }
+
     return (
-        <div className="card exchange-rate">
-            {!rates ? (
-                <p>Loading...</p>
-            ) : (<>
-                    <div className="header">
-                        <h2 className="site-heading">{rates.base.name}</h2>
-                        <p className="site-p">{rates.base.code}</p>
-                    </div>
-                    {rates.rates.length > 0 ?
-                        (<ul className="watched-currencies">
+        // <div className="card exchange-rate">
+        //     {!rates ? (
+        //         <p>Loading...</p>
+        //     ) : (<>
+        //             <div className="header">
+        //                 <h2 className="site-heading">{rates.base.name}</h2>
+        //                 <p className="site-p">{rates.base.code}</p>
+        //             </div>
+        //             {rates.rates.length > 0 ?
+        //                 (<ul className="watched-currencies">
+        //                     {rates.rates.map((pairing, index) => (
+        //                         <li className="watched-currency" key={index}>
+        //                             <h3 className="site-heading">
+        //                                 {pairing.code}
+        //                                 <span>{pairing.name}</span>
+        //                             </h3>
+        //                             <p className="site-p exchange-rate-value">
+        //                                 {Math.round(pairing.value * 1000) / 1000}
+        //                             </p>
+        //                         </li>
+        //                     ))}
+        //                 </ul>)
+        //                 :
+        //                 (
+        //                 <div className="watched-currencies empty">
+        //                     <h4 className="site-header">
+        //                         Money isn't real anyway...
+        //                     </h4>
+        //                     <p className="site-p">
+        //                         Once you've picked exchange rates to watch, they'll appear here
+        //                     </p>
+        //                     <button className="site-btn primary">
+        //                         Add rates
+        //                     </button>
+        //                 </div>
+        //                 )
+        //             }
+        //         </>
+        //     )}
+        // </div>
+        <>
+            <Card 
+                header={
+                    rates ? (<>
+                        <h3 className="site-heading">
+                            {rates.base.name}
+                            <span className="currency_code">{rates.base.currency_code}</span>
+                        </h3>
+                    </>) :
+                    (
+                        <p className="site-p">Loading...</p>
+                    )
+                }
+                
+                body={
+                    rates && rates.rates.length > 0 ? (
+                        <ul className="watched-currencies">
                             {rates.rates.map((pairing, index) => (
                                 <li className="watched-currency" key={index}>
                                     <h3 className="site-heading">
@@ -54,26 +137,58 @@ function ExchangeRateCard() {
                                     </p>
                                 </li>
                             ))}
-                        </ul>)
-                        :
-                        (
-                        <div className="watched-currencies empty">
-                            <h4 className="site-header">
-                                Money isn't real anyway...
-                            </h4>
-                            <p className="site-p">
-                                Once you've picked exchange rates to watch, they'll appear here
-                            </p>
-                            <button className="site-btn primary">
-                                Add rates
-                            </button>
-                        </div>
-                        )
-                    }
-                </>
+                        </ul>
+                    ) : (<>
+                        <h4 className="site-header">
+                            Money isn't real anyway...
+                        </h4>
+                        <p className="site-p">
+                            Once you've picked exchange rates to watch, they'll appear here
+                        </p>
+                        <button className="site-btn primary" onClick={openRateModal}>
+                            Add rates
+                        </button>
+                    </>)
+                }
+
+                className={`exchange-rate ${rates && rates?.rates.length > 0 ? '' : 'empty'}`}
+            />
+
+            {rateModal && (
+                <Modal
+                    modalId="dashboard-exchange-rates"
+                    modalTitle="Add Exchange Rates"
+                    body={<>
+                        {rateStatus === "loading" && (
+                            <p className="site-p">Loading Rates...</p>
+                        )}
+
+                        {rateStatus === "found" && availableRates && (
+                            <ul className="rate-list">
+                                {Object.entries(availableRates.rates).map(([code, value]) => (
+                                    <li key={code}>
+                                        <h3 className="site-heading">{code}</h3>
+                                        <p className="site-p">{(1/value).toFixed(2)}</p>
+                                        <button className="site-btn secondary" onClick={() => toggleRate(code)}>
+                                            {addedRates.includes(code) ? <TiPin /> : <TiPinOutline />}
+                                        </button>
+                                    </li>
+                                ))}
+                            </ul>)}
+
+                        {rateStatus === "unavailable" && (
+                            <p className="site-p">No rates available</p>
+                        )}
+                    </>} 
+                    
+                    footer={<>
+                        <button className="site-btn primary">Update</button>
+                    </>}
+    
+                    onClose={closeRateModal}
+                />
             )}
-        </div>
-    );
+    </>);
 }
 
 export default ExchangeRateCard;

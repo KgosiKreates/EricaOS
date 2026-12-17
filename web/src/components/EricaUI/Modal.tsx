@@ -2,6 +2,7 @@ import '../../styles/modal.css'
 import '../../styles/Form.css'
 import { IoMdClose } from "react-icons/io";
 import sidebarLogo from "../../assets/sidebar-logo.png";
+import textlessLogo from "../../assets/textless-logo.png";
 import type { ReactNode } from 'react';
 
 interface ModalTab {
@@ -14,6 +15,7 @@ interface ModalChoice {
 }
 
 interface ModalProps {
+    modalTitle: string;
     body: ReactNode;    
     footer?: ReactNode;
     onClose: () => void;
@@ -26,17 +28,20 @@ interface ModalProps {
     onChoiceChange?: (choice: string) => void;
 }
 
-function Modal({body, footer, onClose, modalId, tabs, activeTab, onTabChange, choices, onChoiceChange}: ModalProps) {
+function Modal({modalTitle, modalId, body, footer, onClose, tabs, activeTab, onTabChange, choices, onChoiceChange}: ModalProps) {
 
     return (
         <>
-            <div className='erica-modal' id={modalId}>
+            <div className='site-modal' id={modalId}>
                 <div className="modal-content">
                     <div className="modal-header">
-                        <img src={sidebarLogo} alt="Erica Logo" className="logo" />
-                        <div className="close-modal" onClick={onClose}>
+                        <h3 className="site-heading" id="modal-title">
+                            {/* <img src={textlessLogo} alt="Erica Logo" className="logo" /> */}
+                            {modalTitle}
+                        </h3>
+                        <button className="site-btn primary outline close-modal" onClick={onClose}>
                             <IoMdClose />
-                        </div>
+                        </button>
                     </div>
                     {tabs &&
                         <div className="modal-tabs">

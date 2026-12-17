@@ -17,12 +17,15 @@
 }
 
 #sidebar.dropped {
+	z-index: 9999;
 	overflow: visible;
+	position: absolute;
 }
 
 #sidebar.dropped .sidebar-container {
 	height: 90vh;
 	transition: .3s ease height;
+	background-color: #ffffff;
 }
 
 #sidebar:not(.dropped) .sidebar-main,
@@ -41,7 +44,7 @@
 }
 
 #sidebar .sidebar-logo {
-	width: 40%;
+	width: 30%;
 	height: auto;
 	display: flex;
 	align-items: center;
@@ -55,9 +58,13 @@
 .sidebar-header .menu-toggle {
 	display: grid;
 	background: none;
-	font-size: 1.5rem;
-	color: #000000;
+	min-width: 0;
 	place-content: center;
+}
+
+.sidebar-header .menu-toggle svg {
+	color: #000000;
+	font-size: 1.5rem;
 }
 
 .sidebar-header .menu-toggle.expand {
@@ -210,6 +217,7 @@
 
 	.sidebar-header .menu-toggle.expand {
 		display: grid;
+		padding: 0;
 	}
 
 	#sidebar.dropped .sidebar-container {

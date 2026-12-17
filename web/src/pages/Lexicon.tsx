@@ -214,28 +214,29 @@ export default function Lexicon () {
 
         const timeout = setTimeout(async () => {
             try {
-                const search = await api.get<SearchResult[]>(
+                const search = await api.get(
                     `/lexical/lookup/${searchTerm}`
                 );
                 
-                search.data.forEach((result, idx) => {
-                    result.id = `${result.word}-${idx}`;
-                });
+                // search.data.forEach((result, idx) => {
+                //     result.id = `${result.word}-${idx}`;
+                // });
                 
-                setSearchStatus('found')
-                setSearchResults(search.data);
-                // console.log(search.data);
+                // setSearchStatus('found')
+                // setSearchResults(search.data);
+                console.log(search.data);
 
 
             } catch (error) {
                 if (axios.isAxiosError(error) && error.response?.status == 404) {
                     setSearchStatus('not-found')
                     setSearchResults([])
+                    
                     toast.error(error.response?.data.detail, {description: "Check for any spelling mistakes, or reload and try again"})
                 } else {
                     setSearchStatus('error')
                 }
-                // console.error(error);
+                console.error(error);
             }
         }, 500);
 

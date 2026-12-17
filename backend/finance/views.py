@@ -24,6 +24,18 @@ def fetch_rates(base):
     return res.json().get("rates", {})
 
 
+class RatesView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request, base):
+        try:
+            rates = fetch_rates(base.upper())
+        except requests.RequestException:
+            return Response({"detail": "Rates service unavailable."}, status=502)
+
+        return Response({"base": base.upper(), "rates": rates})
+
+    
 class CurrencyCardView(APIView):
     permission_classes = [IsAuthenticated]
 

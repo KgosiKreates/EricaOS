@@ -1,7 +1,9 @@
 main#dashboard .main-content {
+    gap: .5rem;
     flex: 1;
     display: flex;
-    padding: 1%;
+    padding: .5rem;
+    overflow-y: scroll;
     flex-direction: column;
 }
 
@@ -13,6 +15,10 @@ main#dashboard .main-content {
 
 @media screen and (min-width: 1240px) {
     
+    main {
+        background-color: #ffffff;
+    }
+
     main#dashboard .main-content {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));

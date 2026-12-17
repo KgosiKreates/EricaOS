@@ -121,7 +121,7 @@ main#lexicon .site-card .card-body {
 
 #dashboard-lexicon.site-card {
     gap: 1rem;
-    padding: 1rem;
+    padding: .5rem;
     display: flex;
     max-height: 20rem;
     flex-direction: column;
@@ -135,6 +135,14 @@ main#lexicon .site-card .card-body {
     align-items: center;
     flex-direction: column;
     justify-content: center;
+}
+
+#dashboard-lexicon.site-card .card-header {
+    height: 2rem;
+}
+
+#dashboard-lexicon.site-card .card-header .site-btn {
+    min-width: 0;
 }
 
 #dashboard-lexicon.site-card.found .card-body {

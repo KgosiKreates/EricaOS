@@ -1,14 +1,18 @@
+import os
 import requests
 from .models import Word
 from random import randint
+from dotenv import load_dotenv
 from rest_framework import status
 from django.shortcuts import render
 from rest_framework.views import APIView
 from rest_framework import generics
 from rest_framework.response import Response
-from .serializers import WordSerializer
+from .serializers import WordSerializer, MWSerializer
 from rest_framework.exceptions import NotFound  
 from rest_framework.permissions import AllowAny, IsAuthenticated
+
+load_dotenv()
 
 # Create your views here.
 class LookupWordView(APIView):
@@ -16,7 +20,8 @@ class LookupWordView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request, word):
-        api_url = f'https://api.dictionaryapi.dev/api/v2/entries/en/{word}'
+
+        api_url = f'https://www.dictionaryapi.com/api/v3/references/collegiate/json/{word}?key={os.getenv("MW_DICTIONARY_KEY")}'
         try:
             res = requests.get(api_url, timeout=10)
 
@@ -45,39 +50,41 @@ class LookupWordView(APIView):
             #     status=status.HTTP_502_BAD_GATEWAY,
             # )
 
-        entries = res.json()
+        cleaned = MWSerializer(res.json())
+        entries = cleaned["entries"]
+
         # print(entries)
         if not entries:
             return Response({"detail": "Word not found"}, status=status.HTTP_404_NOT_FOUND)
 
-        entry = entries[0]
         # print(entry)
-        data = [
-            {
-                "word": entry["word"],
-                "part_of_speech": entry["meanings"][0]["partOfSpeech"],
-                "definition": definition["definition"],
-                "synonyms": definition.get("synonyms"),
-                "antonyms": definition.get("antonyms"),
-                "phonetic": entry.get("phonetic"),
-                "phonetic": next(
-                    (p.get("text") for p in entry.get("phonetics", []) if p.get("text")),
-                    None
-                ),
-                "example": definition.get("example")
-            }
-            for definition in entry["meanings"][0]["definitions"]
-        ]
+        # # data = [
+        # #     {
+        # #         "word": entry["word"],
+        # #         "part_of_speech": entry["meanings"][0]["partOfSpeech"],
+        # #         "definition": definition["definition"],
+        # #         "synonyms": definition.get("synonyms"),
+        # #         "antonyms": definition.get("antonyms"),
+        # #         "phonetic": entry.get("phonetic"),
+        # #         "phonetic": next(
+        # #             (p.get("text") for p in entry.get("phonetics", []) if p.get("text")),
+        # #             None
+        # #         ),
+        # #         "example": definition.get("example")
+        # #     }
+        # #     for definition in entry["meanings"][0]["definitions"]
+        # # ]
 
-        for dataObject in data:
-            dataObject["is_saved"] = Word.objects.filter(
-                user=request.user,
-                word=dataObject["word"],
-                definition=dataObject["definition"]
-            ).exists()
+        # # for dataObject in data:
+        # #     dataObject["is_saved"] = Word.objects.filter(
+        # #         user=request.user,
+        # #         word=dataObject["word"],
+        # #         definition=dataObject["definition"]
+        # #     ).exists()
         
-        return Response(WordSerializer(data, many=True).data)
+        # return Response(WordSerializer(data, many=True).data)
 
+        return Response(entries, status=res.status_code)
 
 class WordSave(generics.ListCreateAPIView):
 

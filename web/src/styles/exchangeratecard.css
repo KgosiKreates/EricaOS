@@ -1,27 +1,25 @@
-.card.exchange-rate {
+.site-card.exchange-rate {
     gap: 1rem;
-    padding: 1rem;
+    padding: .5rem;
     display: flex;
     overflow: hidden;
-    height: 20rem;
-    background: #ffffff;
     flex-direction: column;
-    border: 1px solid #e2e2e2;
-	border-radius: var(--global-border-radius);
-	box-shadow: rgba(0, 0, 0, 0.1) -4px 9px 25px -6px;
 }
 
-.card.exchange-rate .header {
+.site-card.exchange-rate .card-header {
     display: flex;
+    height: 2rem;
     align-items: center;
-    justify-content: space-between;
 }
 
-.card.exchange-rate .header .erica-site-heading {
-    font-size: 2rem;
+.site-card.exchange-rate .card-header .site-heading span {
+    font-size: .8rem;
+    margin-left: .5rem;
+    font-weight: 600;
+    color: var(--erica-fuschia-lite);
 }
 
-.card.exchange-rate .watched-currencies {
+.site-card.exchange-rate .watched-currencies {
     flex: 1;
     gap: .5rem;
     display: flex;
@@ -32,15 +30,18 @@
     background-color: #a229da1f;
 }
 
-.card.exchange-rate .watched-currencies.empty {
+.site-card.exchange-rate.empty .card-body {
     gap: 1rem;
+    display: flex;
     align-items: center;
+    flex-direction: column;
     justify-content: center;
+    /* background-color: var(--erica-fuschia-lite); */
 }
 
-.card.exchange-rate .watched-currencies.empty .site-p {
-    opacity: .5;
+.site-card.exchange-rate.empty .card-body .site-p {
     width: 70%;
+    opacity: .5;
     text-align: center;
 }
 
@@ -53,13 +54,48 @@
     justify-content: space-between;
 }
 
-.card.exchange-rate .watched-currency .erica-site-heading {
+.card.exchange-rate .watched-currency .site-heading {
     gap: .25rem;
     display: flex;
     flex-direction: column;
 }
 
-.card.exchange-rate .watched-currency .erica-site-heading span {
+.card.exchange-rate .watched-currency .site-heading span {
     color: #b3b3b3;
     font-size: .8rem;
+}
+
+#dashboard-exchange-rates .modal-body {
+    padding: .5rem;
+}
+
+#dashboard-exchange-rates .modal-body .rate-list {
+    gap: .5rem;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    padding: .5rem;
+    overflow-y: scroll;
+    flex-direction: column;
+    background-color: var(--backdrop-grey);
+    border-radius: var(--global-border-radius);
+}
+
+#dashboard-exchange-rates .rate-list > li {
+    display: flex;
+    padding: .5rem;
+    align-items: center;
+    background-color: #ffffff;
+    box-shadow: var(--box-shadow);
+    justify-content: space-between;
+    border-radius: var(--global-border-radius);
+}
+
+#dashboard-exchange-rates .rate-list > li .site-heading {
+    color: var(--erica-fuschia);
+}
+
+#dashboard-exchange-rates .rate-list > li button {
+    min-width: 0;
+    cursor: pointer;
 }
