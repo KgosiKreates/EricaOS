@@ -1,5 +1,5 @@
 import '../styles/Form.css'
-// import Modal from '../components/EricaUI/Modal'
+import Modal from '../components/EricaUI/Modal'
 import { login, handleGoogleSuccess } from '../utils/authService';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom'
@@ -146,8 +146,9 @@ function Login() {
             <Link to={'/sign-up'} className='erica-site-link'>
                 Don't have an account? <span>Sign Up</span>
             </Link>
-            {/* {showSignUpModal && (
+            {showSignUpModal && (
                 <Modal 
+                    modalTitle="You're not registered"
                     modalId={'signup-redirect'}
                     onClose={() => setShowSignUpModal(false)}
 
@@ -181,7 +182,7 @@ function Login() {
                         </>
                     }
                 />
-            )} */}
+            )}
         </>
     </>)
 }

@@ -58,10 +58,6 @@ function ExchangeRateCard() {
         setRateStatus("found")
     }
 
-    const updateRates = async () => {
-
-    }
-
     const toggleRate = (code: string) => {
         setAddedRates(prev =>
             prev.includes(code) ? prev.filter(c => c !== code) : [...prev, code]

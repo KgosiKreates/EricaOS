@@ -1,8 +1,8 @@
 import '../../styles/modal.css'
 import '../../styles/Form.css'
 import { IoMdClose } from "react-icons/io";
-import sidebarLogo from "../../assets/sidebar-logo.png";
-import textlessLogo from "../../assets/textless-logo.png";
+// import sidebarLogo from "../../assets/sidebar-logo.png";
+// import textlessLogo from "../../assets/textless-logo.png";
 import type { ReactNode } from 'react';
 
 interface ModalTab {
