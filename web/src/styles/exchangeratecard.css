@@ -27,7 +27,7 @@
     list-style: none;
     overflow-y: scroll;
     flex-direction: column;
-    background-color: #a229da1f;
+    background-color: var(--backdrop-grey);
 }
 
 .site-card.exchange-rate.empty .card-body {
@@ -97,5 +97,5 @@
 
 #dashboard-exchange-rates .rate-list > li button {
     min-width: 0;
-    cursor: pointer;
+    cursor: pointer1;
 }

@@ -126,10 +126,10 @@ function ExchangeRateCard() {
                                 <li className="watched-currency" key={index}>
                                     <h3 className="site-heading">
                                         {pairing.code}
-                                        <span>{pairing.name}</span>
                                     </h3>
+                                    <p className="site-p">{pairing.name}</p>
                                     <p className="site-p exchange-rate-value">
-                                        {Math.round(pairing.value * 1000) / 1000}
+                                        {(1 / pairing.value).toFixed(3)}
                                     </p>
                                 </li>
                             ))}
