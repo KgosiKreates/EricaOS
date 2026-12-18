@@ -1,4 +1,4 @@
-import api from "../api/api";
+// import api from "../api/api";
 import '../styles/contacts.css'
 import { useRef, useState, useEffect } from "react";
 import InputField from "../components/EricaUI/Input";
@@ -12,7 +12,7 @@ interface OutletContextType {
 export default function Contacts () {
 
     const mainRef = useRef<HTMLElement>(null)
-    const stateRef = useRef<HTMLElement>(null)
+    // const stateRef = useRef<HTMLElement>(null)
     type SearchStatus = 'idle' | 'found' | 'not-found' | 'error'
     const [searchStatus, setSearchStatus] = useState<SearchStatus>('idle')
     const [searchTerm, setSearchTerm] = useState<string>('')
@@ -27,6 +27,7 @@ export default function Contacts () {
             parentElement.id = 'contacts';
         }
 
+        setSearchStatus('idle')
         setActiveScene('contacts')
     }, []);
 
