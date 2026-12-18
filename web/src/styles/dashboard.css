@@ -1,6 +1,7 @@
 main#dashboard .main-content {
     gap: .5rem;
     flex: 1;
+    min-height: 0;
     display: flex;
     padding: .5rem;
     overflow-y: scroll;
