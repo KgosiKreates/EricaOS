@@ -66,8 +66,8 @@ function ExchangeRateCard() {
 
     const updateRates = async () => {
         const res = await api.post('/finance/rates/ZAR/', {"base": availableRates?.base, "rates": addedRates})
-        console.log(res.data)
-        // closeRateModal()
+        setRates(res.data)
+        closeRateModal()
     }
 
     return (
