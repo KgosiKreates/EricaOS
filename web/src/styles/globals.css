@@ -165,12 +165,14 @@ a {
 	background-color: #000000;
 }
 
-.site-btn.primary:hover {
+.site-btn.primary:hover,
+.site-btn.primary:hover svg {
 	color: var(--erica-fuschia);
 	background-color: transparent;
 }
 
-.site-btn.secondary:hover {
+.site-btn.secondary:hover,
+.site-btn.secondary:hover svg {
 	color: #000000;
 	background-color: transparent;
 }
@@ -261,6 +263,12 @@ a {
 	border: none;
 	padding: .5rem;
 	background-color: transparent;
+}
+
+.site-input > .site-icon {
+	margin: 0 !important;
+	opacity: .5;
+	width: 1rem;
 }
 
 .site-input > input:focus-within {

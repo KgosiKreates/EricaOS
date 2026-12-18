@@ -1,237 +1,110 @@
 [
   {
-    "meta": {
-      "id": "reticent",
-      "uuid": "097ebe99-ed78-4840-98da-57b2dead8340",
-      "sort": "202750000",
-      "src": "collegiate",
-      "section": "alpha",
-      "stems": [
-        "reticent",
-        "reticently"
-      ],
-      "offensive": false
-    },
-    "hwi": {
-      "hw": "ret*i*cent",
-      "prs": [
-        {
-          "mw": "ˈre-tə-sənt",
-          "sound": {
-            "audio": "retice03",
-            "ref": "c",
-            "stat": "1"
-          }
-        }
-      ]
-    },
-    "fl": "adjective",
-    "def": [
+    "id": "reticent",
+    "uuid": "097ebe99-ed78-4840-98da-57b2dead8340",
+    "source": "collegiate",
+    "stems": [
+      "reticent",
+      "reticently"
+    ],
+    "offensive": false,
+    "headword": "reticent",
+    "pronunciations": [
       {
-        "sseq": [
-          [
-            [
-              "sense",
-              {
-                "sn": "1",
-                "dt": [
-                  [
-                    "text",
-                    "{bc}inclined to be silent or uncommunicative in speech {bc}{sx|reserved|reserved:1|} "
-                  ],
-                  [
-                    "vis",
-                    [
-                      {
-                        "t": "a quiet, {wi}reticent{/wi} person"
-                      },
-                      {
-                        "t": "He is {wi}reticent{/wi}, positively closemouthed about private matters …",
-                        "aq": {
-                          "auth": "Tom Gliatto"
-                        }
-                      }
-                    ]
-                  ]
-                ]
-              }
-            ]
-          ],
-          [
-            [
-              "sense",
-              {
-                "sn": "2",
-                "dt": [
-                  [
-                    "text",
-                    "{bc}{d_link|restrained|restrained:1} in expression, presentation, or appearance "
-                  ],
-                  [
-                    "vis",
-                    [
-                      {
-                        "t": "The room has an aspect of {wi}reticent{/wi} dignity.",
-                        "aq": {
-                          "auth": "A. N. Whitehead"
-                        }
-                      },
-                      {
-                        "t": "The aromas and flavors are {wi}reticent{/wi} at first, but after 7-8 years, smoky, buttery, hazelnut aromas … come out on the palate.",
-                        "aq": {
-                          "auth": "Robert M. Parker"
-                        }
-                      }
-                    ]
-                  ]
-                ]
-              }
-            ]
-          ],
-          [
-            [
-              "sense",
-              {
-                "sn": "3",
-                "dt": [
-                  [
-                    "text",
-                    "{bc}{sx|reluctant||} "
-                  ],
-                  [
-                    "vis",
-                    [
-                      {
-                        "t": "Don't be {wi}reticent{/wi} about bringing your questions to the boss.",
-                        "aq": {
-                          "auth": "Shellye Archambeau"
-                        }
-                      },
-                      {
-                        "t": "But the same industry that was ready to program her into its fall lineup was more {wi}reticent{/wi} to put her behind the camera for one of its series.",
-                        "aq": {
-                          "auth": "Mia Galuppo"
-                        }
-                      }
-                    ]
-                  ]
-                ]
-              }
-            ]
-          ]
+        "spelling": "ˈre-tə-sənt",
+        "audio_id": "retice03"
+      }
+    ],
+    "part_of_speech": "adjective",
+    "senses": [
+      {
+        "number": "1",
+        "definition": ": inclined to be silent or uncommunicative in speech : reserved",
+        "examples": [
+          {
+            "text": "a quiet, reticent person",
+            "author": null
+          },
+          {
+            "text": "He is reticent, positively closemouthed about private matters …",
+            "author": "Tom Gliatto"
+          }
+        ]
+      },
+      {
+        "number": "2",
+        "definition": ": restrained in expression, presentation, or appearance",
+        "examples": [
+          {
+            "text": "The room has an aspect of reticent dignity.",
+            "author": "A. N. Whitehead"
+          },
+          {
+            "text": "The aromas and flavors are reticent at first, but after 7-8 years, smoky, buttery, hazelnut aromas … come out on the palate.",
+            "author": "Robert M. Parker"
+          }
+        ]
+      },
+      {
+        "number": "3",
+        "definition": ": reluctant",
+        "examples": [
+          {
+            "text": "Don't be reticent about bringing your questions to the boss.",
+            "author": "Shellye Archambeau"
+          },
+          {
+            "text": "But the same industry that was ready to program her into its fall lineup was more reticent to put her behind the camera for one of its series.",
+            "author": "Mia Galuppo"
+          }
         ]
       }
     ],
-    "uros": [
+    "short_definitions": [
+      "inclined to be silent or uncommunicative in speech : reserved",
+      "restrained in expression, presentation, or appearance",
+      "reluctant"
+    ],
+    "derived_words": [
       {
-        "ure": "ret*i*cent*ly",
-        "fl": "adverb"
+        "word": "reticently",
+        "part_of_speech": "adverb"
       }
     ],
-    "syns": [
+    "synonym_notes": [
       {
-        "pl": "synonyms",
-        "pt": [
-          [
-            "text",
-            "{sc}silent{/sc} {sc}taciturn{/sc} {sc}reticent{/sc} {sc}reserved{/sc} {sc}secretive{/sc} mean showing restraint in speaking. {sc}silent{/sc} implies a habit of saying no more than is needed. "
-          ],
-          [
-            "vis",
-            [
-              {
-                "t": "the strong, {it}silent{/it} type"
-              }
-            ]
-          ],
-          [
-            "text",
-            " {sc}taciturn{/sc} implies a temperamental disinclination to speech and usually connotes unsociability. "
-          ],
-          [
-            "vis",
-            [
-              {
-                "t": "{it}taciturn{/it} villagers"
-              }
-            ]
-          ],
-          [
-            "text",
-            " {sc}reticent{/sc} implies a reluctance to speak out or at length, especially about one's own affairs. "
-          ],
-          [
-            "vis",
-            [
-              {
-                "t": "was {it}reticent{/it} about his plans"
-              }
-            ]
-          ],
-          [
-            "text",
-            " {sc}reserved{/sc} implies reticence and suggests the restraining influence of caution or formality in checking easy informal conversational exchange. "
-          ],
-          [
-            "vis",
-            [
-              {
-                "t": "greetings were brief, formal, and {it}reserved{/it}"
-              }
-            ]
-          ],
-          [
-            "text",
-            " {sc}secretive{/sc}, too, implies reticence but usually carries a suggestion of deviousness and lack of frankness or of an often ostentatious will to conceal. "
-          ],
-          [
-            "vis",
-            [
-              {
-                "t": "the {it}secretive{/it} research and development division"
-              }
-            ]
-          ]
+        "label": "synonyms",
+        "explanation": "silent taciturn reticent reserved secretive mean showing restraint in speaking. silent implies a habit of saying no more than is needed.  taciturn implies a temperamental disinclination to speech and usually connotes unsociability.  reticent implies a reluctance to speak out or at length, especially about one's own affairs.  reserved implies reticence and suggests the restraining influence of caution or formality in checking easy informal conversational exchange.  secretive, too, implies reticence but usually carries a suggestion of deviousness and lack of frankness or of an often ostentatious will to conceal.",
+        "examples": [
+          "the strong, silent type",
+          "taciturn villagers",
+          "was reticent about his plans",
+          "greetings were brief, formal, and reserved",
+          "the secretive research and development division"
         ]
       }
     ],
     "quotes": [
       {
-        "t": "An extremely {qword}reticent{/qword} man, Morris does not like to talk about his experience in personal terms.",
-        "aq": {
-          "auth": "Helen Dudar",
-          "source": "{it}New York Times Magazine{/it}",
-          "aqdate": "30 Oct. 1977"
-        }
+        "text": "An extremely reticent man, Morris does not like to talk about his experience in personal terms.",
+        "author": "Helen Dudar",
+        "source": "New York Times Magazine",
+        "date": "30 Oct. 1977"
       },
       {
-        "t": "… his friends and associates are conspicuously {qword}reticent{/qword} to discuss him in public.",
-        "aq": {
-          "auth": "Martin Flanagan",
-          "source": "{it}Manchester Guardian Weekly{/it}",
-          "aqdate": "29 Dec. 1991"
-        }
+        "text": "… his friends and associates are conspicuously reticent to discuss him in public.",
+        "author": "Martin Flanagan",
+        "source": "Manchester Guardian Weekly",
+        "date": "29 Dec. 1991"
       },
       {
-        "t": "… two or three rather {qword}reticent{/qword} abstract paintings.",
-        "aq": {
-          "auth": "Jay Jacobs",
-          "source": "{it}Gourmet{/it}",
-          "aqdate": "January 1979"
-        }
+        "text": "… two or three rather reticent abstract paintings.",
+        "author": "Jay Jacobs",
+        "source": "Gourmet",
+        "date": "January 1979"
       }
     ],
-    "et": [
-      [
-        "text",
-        "Latin {it}reticent-, reticens{/it}, present participle of {it}reticēre{/it} to keep silent, from {it}re-{/it} + {it}tacēre{/it} to be silent {ma}{mat|tacit|}{/ma}"
-      ]
-    ],
-    "date": "1825{ds||1||}",
-    "shortdef": [
-      "inclined to be silent or uncommunicative in speech : reserved",
-      "restrained in expression, presentation, or appearance",
-      "reluctant"
-    ]
+    "etymology": "Latin reticent-, reticens, present participle of reticēre to keep silent, from re- + tacēre to be silent tacit",
+    "first_known_use": "1825"
   }
 ]

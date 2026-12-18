@@ -19,6 +19,10 @@
     color: var(--erica-fuschia-lite);
 }
 
+.site-card.exchange-rate .card-header .site-btn {
+    min-width: 0;
+}
+
 .site-card.exchange-rate .watched-currencies {
     flex: 1;
     gap: .5rem;

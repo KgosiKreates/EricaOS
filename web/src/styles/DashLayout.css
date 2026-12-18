@@ -39,7 +39,7 @@ body {
 
 @media screen and (min-width: 1240px) {
 	#root.dash-layout {
-		gap: 1rem;
+		gap: .5rem;
 		padding: .5rem;
 		flex-direction: row;
 	}

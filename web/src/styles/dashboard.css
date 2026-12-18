@@ -18,6 +18,8 @@ main#dashboard .main-content {
     
     main {
         background-color: #ffffff;
+        border-radius: var(--global-border-radius);
+		box-shadow: var(--box-shadow);
     }
 
     main#dashboard .main-content {

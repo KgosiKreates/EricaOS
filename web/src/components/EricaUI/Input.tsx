@@ -46,7 +46,7 @@ export default function InputField({Id, inputClass, inputType, changeEvent, plac
     }
 
     return (<div id={Id} className={`site-input ${inputClass} ${className}`}>
-
+        <Search className="site-icon" />
         <input type={inputType} placeholder={placeholder} value={userInput} onChange={(e) => handleChange(e)} />
 
         {inputClass === "search" && (

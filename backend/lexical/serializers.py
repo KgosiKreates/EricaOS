@@ -10,7 +10,7 @@ class WordSerializer(serializers.Serializer):
     phonetic = serializers.CharField(allow_blank=True, allow_null=True, default="")
     synonyms = serializers.ListField(child=serializers.CharField(), allow_null=True, default=list)
     antonyms = serializers.ListField(child=serializers.CharField(), allow_null=True, default=list)
-    example = serializers.CharField(allow_blank=True, allow_null=True, default="")
+    examples = serializers.ListField(child=serializers.CharField(), allow_null=True, default=list)
     is_saved = serializers.BooleanField(read_only=True)
 
     def create(self, validated_data):

@@ -57,34 +57,32 @@ class LookupWordView(APIView):
         if not entries:
             return Response({"detail": "Word not found"}, status=status.HTTP_404_NOT_FOUND)
 
-        # print(entry)
-        # # data = [
-        # #     {
-        # #         "word": entry["word"],
-        # #         "part_of_speech": entry["meanings"][0]["partOfSpeech"],
-        # #         "definition": definition["definition"],
-        # #         "synonyms": definition.get("synonyms"),
-        # #         "antonyms": definition.get("antonyms"),
-        # #         "phonetic": entry.get("phonetic"),
-        # #         "phonetic": next(
-        # #             (p.get("text") for p in entry.get("phonetics", []) if p.get("text")),
-        # #             None
-        # #         ),
-        # #         "example": definition.get("example")
-        # #     }
-        # #     for definition in entry["meanings"][0]["definitions"]
-        # # ]
+        for entry in entries:
+            phonetic = (entry.get("pronunciations") or [{}])[0].get("spelling")
 
-        # # for dataObject in data:
-        # #     dataObject["is_saved"] = Word.objects.filter(
-        # #         user=request.user,
-        # #         word=dataObject["word"],
-        # #         definition=dataObject["definition"]
-        # #     ).exists()
+            data = [
+                {
+                    "word": entry["id"],
+                    "part_of_speech": entry["part_of_speech"],
+                    "definition": item["definition"],
+                    "synonyms": entry.get("synonyms"),
+                    "antonyms": entry.get("antonyms"),
+                    "phonetic": phonetic,
+                    "examples": [example["text"] for example in item["examples"]],
+                }
+                for item in entry["senses"]
+            ]
+
+        for dataObject in data:
+            dataObject["is_saved"] = Word.objects.filter(
+                user=request.user,
+                word=dataObject["word"],
+                definition=dataObject["definition"]
+            ).exists()
         
-        # return Response(WordSerializer(data, many=True).data)
+        return Response(WordSerializer(data, many=True).data)
 
-        return Response(entries, status=res.status_code)
+        # return Response(entries, status=res.status_code)
 
 class WordSave(generics.ListCreateAPIView):
 

@@ -81,10 +81,12 @@ main#lexicon .lexicon-card {
 }
 
 main#lexicon .lexicon-card .card-header {
-    height: 2rem;
     display: flex;
-    align-items: center;
     justify-content: space-between;
+}
+
+main#lexicon .lexicon-card .card-header .site-btn {
+    min-width: 0;
 }
 
 main#lexicon .site-card .card-header .site-heading {

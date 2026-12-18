@@ -188,6 +188,10 @@
 	#sidebar {
 		width: 15%;
 		height: 100%;
+		padding: 0 .5rem;
+		background-color: #ffffff;
+		border-radius: var(--global-border-radius);
+		box-shadow: var(--box-shadow);
 	}
 	
 	.sidebar-container {

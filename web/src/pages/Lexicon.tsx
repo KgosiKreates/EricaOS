@@ -8,9 +8,9 @@ import axios from "axios";
 import '../styles/Lexicon.css'
 
 import { FaBookmark, FaRegBookmark  } from "react-icons/fa";
-import { IoSearch } from "react-icons/io5";
 import { GiArchiveResearch } from "react-icons/gi";
 import { LuSearchSlash } from "react-icons/lu";
+import InputField from "../components/EricaUI/Input";
 
 import Card from "../components/EricaUI/Card";
 
@@ -26,7 +26,7 @@ type SearchResult = {
     phonetic: string | null;
     synonyms: string[] | null;
     antonyms: string[] | null;
-    example: string | null;
+    examples: string[] | null;
     is_saved: boolean;
 };
 
@@ -123,7 +123,11 @@ export function WordoftheDay () {
                                         example
                                     </p>
                                     <p className="site-text example">
-                                        {word.example ? `“${word.example}”` : "[no example]"}
+                                        {word.examples && (
+                                            word.examples.map((example, _) => (
+                                                <p className="site-p">`"${example}"`</p>
+                                            ))
+                                        )}
                                     </p>
                                 </div>
                             </>
@@ -218,12 +222,12 @@ export default function Lexicon () {
                     `/lexical/lookup/${searchTerm}`
                 );
                 
-                // search.data.forEach((result, idx) => {
-                //     result.id = `${result.word}-${idx}`;
-                // });
+                search.data.forEach((result, idx) => {
+                    result.id = `${result.word}-${idx}`;
+                });
                 
-                // setSearchStatus('found')
-                // setSearchResults(search.data);
+                setSearchStatus('found')
+                setSearchResults(search.data);
                 console.log(search.data);
 
 
@@ -318,16 +322,7 @@ export default function Lexicon () {
                 <h3 className="site-heading">
                     {searchStatus == 'found' ? `Results for "${searchTerm}"`: "Lexical"}
                 </h3>
-                <div className="site-searchbar">
-                    <IoSearch className="site-icon"/>
-                    <input 
-                        type="search"
-                        name="search-input"
-                        onChange={(e) => setSearchTerm(e.currentTarget.value)}
-                        placeholder={`Search Words...`}
-                        value={searchTerm}
-                    />
-                </div>
+                <InputField Id="lexicon-search" inputClass="autosearch" inputType="text" placeholder="Search words..." changeEvent={(e) => setSearchTerm(e.target.value)}/>
             </header>
             <div className="main-content">
                 <section id="searched-lexicon" className={searchStatus} ref={stateRef}>
@@ -357,11 +352,13 @@ export default function Lexicon () {
                                     </p>
                                     <div className="word-example">
                                         <p className="example site-subtext primary">
-                                            example
+                                            examples
                                         </p>
-                                        <p className="site-text example">
-                                            {result.example ? `“${result.example}”` : "[no example]"}
-                                        </p>
+                                        {result.examples && (
+                                            result.examples.map((example, _) => (
+                                                <p className="site-p">"{example}"</p>
+                                            ))
+                                        )}
                                     </div>
                                 </>}
 
@@ -444,10 +441,14 @@ export default function Lexicon () {
                                         </p>
                                         <div className="word-example">
                                             <p className="example site-subtext primary">
-                                                example
+                                                examples
                                             </p>
                                             <p className="site-text example">
-                                                {word.example ? `“${word.example}”` : "[no example]"}
+                                                {word.examples && (
+                                                    word.examples.map((example, _) => (
+                                                        <p className="site-p">"{example}"</p>
+                                                    ))
+                                                )}
                                             </p>
                                         </div>
                                     </>}

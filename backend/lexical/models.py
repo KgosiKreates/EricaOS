@@ -34,7 +34,7 @@ class Word(models.Model):
     phonetic = models.CharField(blank=True, null=True, max_length=255)
     synonyms = models.JSONField(default=list, blank=True, null=True)
     antonyms = models.JSONField(default=list, blank=True, null=True)
-    example = models.CharField(max_length=255, blank=True, null=True)
+    examples = models.JSONField(default=list, blank=True, null=True)
     variant_of = models.ForeignKey(
         "self",
         on_delete=models.SET_NULL,
