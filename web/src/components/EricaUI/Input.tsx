@@ -1,5 +1,5 @@
 import { Search } from "lucide-react";
-import { useState, type ChangeEvent, type ReactNode } from "react";
+import { useState, type ChangeEvent } from "react";
 
 type InputType =
   | "button"
