@@ -60,7 +60,7 @@ main#lexicon #searched-lexicon.idle .site-text,
 main#lexicon #searched-lexicon.not-found .site-text,
 main#lexicon #saved-lexicon.idle > .grid .site-text,
 main#lexicon #saved-lexicon.not-found > .grid .site-text {
-    width: 30%;
+    width: 60%;
     text-align: center;
 }
 
@@ -170,3 +170,12 @@ main#lexicon .site-card .card-body {
     font-size: .8rem;
     color: var(--erica-fuschia);
 } */
+
+@media screen and (min-width: 1240px) {
+    main#lexicon #searched-lexicon.idle .site-text,
+    main#lexicon #searched-lexicon.not-found .site-text,
+    main#lexicon #saved-lexicon.idle > .grid .site-text,
+    main#lexicon #saved-lexicon.not-found > .grid .site-text {
+        width: 20%;
+    }
+}

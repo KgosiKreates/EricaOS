@@ -165,12 +165,12 @@ a {
 	background-color: #000000;
 }
 
-.erica-site-btn.primary:hover {
+.site-btn.primary:hover {
 	color: var(--erica-fuschia);
 	background-color: transparent;
 }
 
-.erica-site-btn.secondary:hover {
+.site-btn.secondary:hover {
 	color: #000000;
 	background-color: transparent;
 }
@@ -245,31 +245,47 @@ a {
     background-color: var(--erica-fuschia-lite);
 }
 
-.site-searchbar {
+.site-input {
 	display: flex;
+	height: 2.5rem;
+	padding: .25rem;
 	align-items: center;
+	justify-content: space-between;
 	border: 1px solid var(--border-grey);
 	background-color: var(--backdrop-grey);
 	border-radius: var(--global-border-radius);
 }
 
-.site-searchbar > input {
+.site-input > input {
+	flex: 1;
 	border: none;
-	padding: .5rem 0;
+	padding: .5rem;
 	background-color: transparent;
 }
 
-.site-searchbar > input:focus-within {
+.site-input > input:focus-within {
 	outline: none;
 }
 
-.site-searchbar > input:focus-within::placeholder {
+.site-input > input:focus-within::placeholder {
 	opacity: .5;
 	color: var(--erica-fuschia);
 }
 
-.site-searchbar > .site-icon {
+.site-input > .site-icon {
 	margin: 0 .5rem;
+}
+
+.site-input > .site-btn {
+	padding: 0;
+	min-width: 0;
+	width: 2rem;
+	height: 2rem;
+}
+
+.site-input > .site-btn svg {
+	width: 1rem;
+	height: 1rem;
 }
 
 .site-subtext.primary {

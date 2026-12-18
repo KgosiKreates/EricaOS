@@ -6,6 +6,7 @@ import sidebarLogo from '../assets/sidebar-logo.png';
 import { Link, useNavigate } from 'react-router-dom'
 
 import { RxExit } from "react-icons/rx";
+import InputField from './EricaUI/Input';
 import { BiMenuAltRight } from "react-icons/bi";
 import { useEffect, useRef, useState } from 'react';
 import { PiUserFill } from "react-icons/pi";
@@ -89,7 +90,7 @@ function Sidebar ({profile, activeScene}: SidebarProps) {
                     </button>
                 </div>
                 <div className="sidebar-main">
-                    {/* <Searchbar /> */}
+                    <InputField Id='sidebar-search' inputType='text' inputClass='search' />
                     <ul className='sidebar-list'>
                         <span id="active-pill" ref={activePillRef}></span>
                         <li className={`${activeScene === 'dashboard' ? 'active' : ''}`} onClick={(e) => updateActivePill(e.currentTarget)}>

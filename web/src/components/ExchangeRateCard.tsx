@@ -5,6 +5,7 @@ import Modal from "./EricaUI/Modal";
 import { TiPin } from "react-icons/ti"
 import { TiPinOutline } from "react-icons/ti"
 import { useEffect, useState } from "react";
+import InputField from "./EricaUI/Input";
 
 interface Currency {
     name: string;
@@ -30,6 +31,7 @@ interface RatesLookupResponse {
 type RateStatus = "idle" | "loading" | "unavailable" | "found"
 
 function ExchangeRateCard() {
+    const [query, setQuery] = useState('')
     const [rateModal, setRateModal] = useState(false)
     const [availableRates, setAvailableRates] = useState<RatesLookupResponse | null>(null)
     const [addedRates, setAddedRates] = useState<string[]>([])
@@ -40,13 +42,15 @@ function ExchangeRateCard() {
         const fetchExchangeRates = async () => {
             const res = await api.get<CurrencyResponse>('/finance/exchange-rate-card/');
             setRates(res.data);
+            setAddedRates(res.data.rates.map(rate => rate.code));
         };
 
         fetchExchangeRates();
-    }, [rates]);
+    }, []);
 
     const closeRateModal = () => {
-        setAddedRates([])
+        setQuery('')
+        setAddedRates(rates ? rates.rates.map(r => r.code) : [])
         setRateModal(false)
     }
 
@@ -65,10 +69,16 @@ function ExchangeRateCard() {
     }
 
     const updateRates = async () => {
-        const res = await api.post('/finance/rates/ZAR/', {"base": availableRates?.base, "rates": addedRates})
+        await api.post('/finance/rates/ZAR/', { base: availableRates?.base, rates: addedRates })
+        const res = await api.get<CurrencyResponse>('/finance/exchange-rate-card/')
         setRates(res.data)
-        closeRateModal()
+        setRateModal(false)
     }
+
+    const search = query.trim().toLowerCase()
+    const filteredRates = Object.entries(availableRates?.rates ?? {}).filter(
+        ([code]) => code.toLowerCase().includes(search)
+    )
 
     return (
         // <div className="card exchange-rate">
@@ -119,6 +129,9 @@ function ExchangeRateCard() {
                             {rates.base.name}
                             <span className="currency_code">{rates.base.currency_code}</span>
                         </h3>
+                        <button className="site-btn secondary" onClick={openRateModal}>
+                            <TiPin />
+                        </button>
                     </>) :
                     (
                         <p className="site-p">Loading...</p>
@@ -165,18 +178,30 @@ function ExchangeRateCard() {
                             <p className="site-p">Loading Rates...</p>
                         )}
 
-                        {rateStatus === "found" && availableRates && (
-                            <ul className="rate-list">
-                                {Object.entries(availableRates.rates).map(([code, value]) => (
-                                    <li key={code}>
-                                        <h3 className="site-heading">{code}</h3>
-                                        <p className="site-p">{(1/value).toFixed(2)}</p>
-                                        <button className="site-btn secondary" onClick={() => toggleRate(code)}>
-                                            {addedRates.includes(code) ? <TiPin /> : <TiPinOutline />}
-                                        </button>
-                                    </li>
-                                ))}
-                            </ul>)}
+                        {rateStatus === "found" && availableRates && (<>
+                            <InputField
+                                Id="exchange-rate-search"
+                                inputClass="autosearch"
+                                inputType="text"
+                                placeholder="Search by code"
+                                changeEvent={(e) => setQuery(e.target.value)}
+                            />
+                            {filteredRates && filteredRates.length > 0 ? (
+                                <ul className="rate-list">
+                                    {filteredRates.map(([code, value]) => (
+                                        <li key={code}>
+                                            <h3 className="site-heading">{code}</h3>
+                                            <p className="site-p">{(1/value).toFixed(2)}</p>
+                                            <button className="site-btn secondary" onClick={() => toggleRate(code)}>
+                                                {addedRates.includes(code) ? <TiPin /> : <TiPinOutline />}
+                                            </button>
+                                        </li>
+                                    ))}
+                                </ul>
+                            ) : (
+                                <p className="site-p">No rates match {query}</p>
+                            )}
+                        </>)}
 
                         {rateStatus === "unavailable" && (
                             <p className="site-p">No rates available</p>

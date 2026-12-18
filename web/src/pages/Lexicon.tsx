@@ -411,8 +411,8 @@ export default function Lexicon () {
                             Search for Words
                         </h2>
                         <p className="site-text">
-                            You can also save words to your lexicon, and they'll
-                            start showing up in your "Word of the day" collection
+                            You can also save words, and they'll appear in 
+                            your lexicon and your <b>Word of the Day</b> collection
                         </p>
                     </>)}
                 </section>

@@ -84,6 +84,7 @@
 
 .card-body {
     flex: 1;
+    max-height: 85%;
 }
 
 .card-body ul {
