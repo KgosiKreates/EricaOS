@@ -11,7 +11,7 @@ function ProtectedRoute({ children }: { children: ReactNode }) {
     }, []);
 
     if (isAuthorized === null) {
-        return <div>Loading...</div>;
+        <Navigate to="/login" replace />
     }
 
     return isAuthorized
