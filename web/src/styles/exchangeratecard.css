@@ -45,7 +45,7 @@
     text-align: center;
 }
 
-.card.exchange-rate .watched-currency {
+.site-card.exchange-rate .watched-currency {
     display: flex;
     padding: .5rem;
     align-items: center;
@@ -54,14 +54,14 @@
     justify-content: space-between;
 }
 
-.card.exchange-rate .watched-currency .site-heading {
+.site-card.exchange-rate .watched-currency .site-heading {
     gap: .25rem;
     display: flex;
     flex-direction: column;
 }
 
-.card.exchange-rate .watched-currency .site-heading span {
-    color: #b3b3b3;
+.site-card.exchange-rate .watched-currency .site-p.name {
+    color: var(--erica-fuschia-lite);
     font-size: .8rem;
 }
 

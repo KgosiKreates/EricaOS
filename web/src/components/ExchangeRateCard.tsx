@@ -43,7 +43,7 @@ function ExchangeRateCard() {
         };
 
         fetchExchangeRates();
-    }, []);
+    }, [rates]);
 
     const closeRateModal = () => {
         setAddedRates([])
@@ -62,6 +62,12 @@ function ExchangeRateCard() {
         setAddedRates(prev =>
             prev.includes(code) ? prev.filter(c => c !== code) : [...prev, code]
         )
+    }
+
+    const updateRates = async () => {
+        const res = await api.post('/finance/rates/ZAR/', {"base": availableRates?.base, "rates": addedRates})
+        console.log(res.data)
+        // closeRateModal()
     }
 
     return (
@@ -127,7 +133,7 @@ function ExchangeRateCard() {
                                     <h3 className="site-heading">
                                         {pairing.code}
                                     </h3>
-                                    <p className="site-p">{pairing.name}</p>
+                                    <p className="site-p name">{pairing.name}</p>
                                     <p className="site-p exchange-rate-value">
                                         {(1 / pairing.value).toFixed(3)}
                                     </p>
@@ -178,7 +184,7 @@ function ExchangeRateCard() {
                     </>} 
                     
                     footer={<>
-                        <button className="site-btn primary">Update</button>
+                        <button className="site-btn primary" onClick={() => updateRates()}>Update</button>
                     </>}
     
                     onClose={closeRateModal}

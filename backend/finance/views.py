@@ -1,12 +1,13 @@
 import requests
 import pycountry
 from django.shortcuts import render
-
+from rest_framework import status
 from rest_framework.views import APIView
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
+from django.db import transaction
 
-from .models import CurrencyCard
+from .models import CurrencyCard, WatchedCurrency
 
 
 # Create your views here.
@@ -35,6 +36,29 @@ class RatesView(APIView):
 
         return Response({"base": base.upper(), "rates": rates})
 
+
+    def post(self, request, base):
+
+        rates = request.data.get("rates")
+
+        codes = {r.upper() for r in rates}
+        invalid = [c for c in codes if not pycountry.currencies.get(alpha_3=c)]
+        if invalid:
+            return Response(
+                {"detail": f"Unknown currency codes: {', '.join(sorted(invalid))}"},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        card, _ = CurrencyCard.objects.get_or_create(user=request.user)
+
+        with transaction.atomic():
+            for code in codes:
+                card.currencies.get_or_create(currency=code)
+
+        return Response(
+            {"rates": list(card.currencies.values_list("currency", flat=True))},
+            status=status.HTTP_201_CREATED,
+        )
     
 class CurrencyCardView(APIView):
     permission_classes = [IsAuthenticated]
