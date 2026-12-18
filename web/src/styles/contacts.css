@@ -1,0 +1,25 @@
+main#contacts .main-content {
+    flex: 1;
+    gap: 1rem;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+}
+
+main#contacts .main-content .site-p {
+    width: 80%;
+    text-align: center;
+}
+
+main#contacts .main-content svg {
+    width: 2rem;
+    height: 2rem;
+    color: var(--erica-fuschia);
+}
+
+@media screen and (min-width: 1240px) {
+    main#contacts .main-content .site-p {
+        width: 30%;
+    }
+}

@@ -35,7 +35,8 @@
     background-color: var(--backdrop-grey);
 }
 
-.site-card.exchange-rate.empty .card-body {
+.site-card.exchange-rate.empty .card-body,
+#dashboard-exchange-rates.empty .modal-body {
     gap: 1rem;
     display: flex;
     align-items: center;

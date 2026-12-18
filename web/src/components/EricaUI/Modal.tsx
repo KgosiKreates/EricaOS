@@ -22,17 +22,18 @@ interface ModalProps {
     modalId?: string;
     tabs?: ModalTab[];
     activeTab?: string;
+    className?: string;
     onTabChange?: (tab: string) => void;
     choices?: ModalChoice[];
     activeChoice?: string;
     onChoiceChange?: (choice: string) => void;
 }
 
-function Modal({modalTitle, modalId, body, footer, onClose, tabs, activeTab, onTabChange, choices, onChoiceChange}: ModalProps) {
+function Modal({modalTitle, modalId, className, body, footer, onClose, tabs, activeTab, onTabChange, choices, onChoiceChange}: ModalProps) {
 
     return (
         <>
-            <div className='site-modal' id={modalId}>
+            <div className={`site-modal ${className}`} id={modalId}>
                 <div className="modal-content">
                     <div className="modal-header">
                         <h3 className="site-heading" id="modal-title">

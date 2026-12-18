@@ -57,9 +57,14 @@ function ExchangeRateCard() {
     const openRateModal = async () => {
         setRateStatus("loading")
         setRateModal(true)
-        const ratesRes = (await api.get<RatesLookupResponse>('/finance/rates/ZAR/'))
-        setAvailableRates(ratesRes.data)
-        setRateStatus("found")
+
+        try {
+            const ratesRes = (await api.get<RatesLookupResponse>('/finance/rates/ZAR/'))
+            setAvailableRates(ratesRes.data)
+            setRateStatus("found")
+        } catch (error) {
+            setRateStatus("unavailable")
+        }
     }
 
     const toggleRate = (code: string) => {
@@ -123,20 +128,17 @@ function ExchangeRateCard() {
         // </div>
         <>
             <Card 
-                header={
-                    rates ? (<>
-                        <h3 className="site-heading">
-                            {rates.base.name}
-                            <span className="currency_code">{rates.base.currency_code}</span>
-                        </h3>
+                header={<>
+                    <h3 className="site-heading">
+                        Exchange Rates
+                        <span className="currency_code">{rates && rates.base.currency_code}</span>
+                    </h3>
+                    {rates && (
                         <button className="site-btn secondary" onClick={openRateModal}>
                             <TiPin />
                         </button>
-                    </>) :
-                    (
-                        <p className="site-p">Loading...</p>
-                    )
-                }
+                    )}
+                </>}
                 
                 body={
                     rates && rates.rates.length > 0 ? (
@@ -203,14 +205,19 @@ function ExchangeRateCard() {
                             )}
                         </>)}
 
-                        {rateStatus === "unavailable" && (
+                        {rateStatus === "unavailable" && (<>
                             <p className="site-p">No rates available</p>
-                        )}
+                            <button className="site-btn secondary" onClick={openRateModal}>
+                                Retry
+                            </button>
+                        </>)}
                     </>} 
                     
                     footer={<>
                         <button className="site-btn primary" onClick={() => updateRates()}>Update</button>
                     </>}
+
+                    className={rateStatus === "unavailable" || "loading" ? 'empty': ''}
     
                     onClose={closeRateModal}
                 />

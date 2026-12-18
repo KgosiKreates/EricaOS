@@ -11,6 +11,7 @@ import { logout } from "../utils/authService";
 import { createBrowserRouter, createRoutesFromElements, Navigate, Route } from "react-router-dom";
 import Dashboard from "../pages/Dashboard";
 import Lexicon from "../pages/Lexicon";
+import Contacts from "../pages/Contacts";
 
 function Logout() {
     logout();
@@ -30,6 +31,7 @@ export const router = createBrowserRouter(
             <Route path="/dashboard" element={<ProtectedRoute><DashLayout /></ProtectedRoute>}>
                 <Route index element={<Dashboard />}/>
                 <Route path="lexicon" element={<Lexicon />}/>
+                <Route path="contacts" element={<Contacts />}/>
             </Route>
 
             <Route path="/logout" element={<Logout />} />

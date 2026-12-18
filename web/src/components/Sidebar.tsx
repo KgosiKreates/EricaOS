@@ -10,6 +10,7 @@ import InputField from './EricaUI/Input';
 import { BiMenuAltRight } from "react-icons/bi";
 import { useEffect, useRef, useState } from 'react';
 import { PiUserFill } from "react-icons/pi";
+import { RiContactsLine } from "react-icons/ri";
 import { MdDashboard } from "react-icons/md";
 import { LuUtensilsCrossed } from "react-icons/lu"
 import { MdOutlineLibraryBooks } from "react-icons/md";
@@ -109,7 +110,15 @@ function Sidebar ({profile, activeScene}: SidebarProps) {
                                 Lexicon
                             </Link>
                         </li>
-                        <li className={`${activeScene === 'lexicon' ? 'active' : ''}`} onClick={(e) => updateActivePill(e.currentTarget)}>
+                        <li className={`${activeScene === 'contacts' ? 'active' : ''}`} onClick={(e) => updateActivePill(e.currentTarget)}>
+                            <Link
+                                onClick={() => sidebarOnClose}
+                                to="contacts">
+                                <RiContactsLine className='link-icon' />
+                                Contacts
+                            </Link>
+                        </li>
+                        <li className={`${activeScene === 'culinary' ? 'active' : ''}`} onClick={(e) => updateActivePill(e.currentTarget)}>
                             <Link
                                 onClick={() => sidebarOnClose}
                                 to="lexicon">
