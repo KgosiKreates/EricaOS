@@ -218,7 +218,7 @@ export default function Lexicon () {
 
         const timeout = setTimeout(async () => {
             try {
-                const search = await api.get(
+                const search = await api.get<SearchResult[]>(
                     `/lexical/lookup/${searchTerm}`
                 );
                 
