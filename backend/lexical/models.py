@@ -45,6 +45,9 @@ class Word(models.Model):
     
     created_at = models.DateTimeField(auto_now_add=True)
 
+    def __str__(self):
+        return self.word
+    
     class Meta:
         verbose_name = "Word"
         verbose_name_plural = "Words"
